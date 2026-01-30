@@ -1,0 +1,117 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IPython
+profile_default/
+ipython_config.py
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Data files (large files - DO NOT COMMIT)
+data/raw/*.tsv
+data/processed/*.csv
+data/processed/*.pkl
+data/cache/
+*.zip
+*.tar.gz
+*.h5
+*.hdf5
+
+# Model files (large files - DO NOT COMMIT)
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+models/final/*.pt
+models/final/*.pth
+models/final/*.bin
+models/final/*.ckpt
+*.safetensors
+
+# Results (generated files)
+results/logs/*.log
+results/plots/*.png
+results/plots/*.pdf
+results/metrics/*.json
+results/interpretability/attention_maps/*.png
+results/interpretability/lime_explanations/*.html
+results/interpretability/shap_values/*.pkl
+
+# Experiment tracking
+wandb/
+.wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.tox/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+temp/
+tmp/
+
+# LaTeX (TCC documents)
+docs/tcc/*.aux
+docs/tcc/*.bbl
+docs/tcc/*.blg
+docs/tcc/*.fdb_latexmk
+docs/tcc/*.fls
+docs/tcc/*.log
+docs/tcc/*.out
+docs/tcc/*.synctex.gz
+docs/tcc/*.toc
+docs/tcc/*.lof
+docs/tcc/*.lot
+
+# Keep important files
+!data/README.md
+!models/README.md
+!results/README.md
+!.gitkeep
+!docs/tcc/.gitkeep
