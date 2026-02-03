@@ -53,13 +53,31 @@ data/cache/
 *.hdf5
 
 # Model files (large files - DO NOT COMMIT)
-models/checkpoints/*.pt
-models/checkpoints/*.pth
+# ============================================================================
+# Large model weights excluded from Git due to GitHub size limits
+# - Single file limit: 100 MB
+# - Repository recommended: < 1 GB
+# See models/README.md for download instructions
+# ============================================================================
+models/checkpoints/
+models/checkpoints/**/*.pt
+models/checkpoints/**/*.pth
 models/final/*.pt
+models/final/*_best.pt
+models/final/bert_best.pt
+models/final/lstm_best.pt
 models/final/*.pth
 models/final/*.bin
 models/final/*.ckpt
+models/final/bert_sentiment/pytorch_model.bin
 *.safetensors
+
+# Keep small model files and configurations
+!models/final/svm_model.pkl
+!models/final/tfidf_vectorizer.pkl
+!models/final/bert_sentiment/config.json
+!models/final/bert_sentiment/*.json
+!models/final/bert_sentiment/vocab.txt
 
 # Results (generated files)
 results/logs/*.log
@@ -115,3 +133,4 @@ docs/tcc/*.lot
 !results/README.md
 !.gitkeep
 !docs/tcc/.gitkeep
+*.backup
