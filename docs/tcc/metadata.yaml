@@ -1,0 +1,138 @@
+# TCC论文元数据
+# Metadata for the Master's Thesis
+
+# 作者信息 (Author Information)
+author:
+  name_zh: 秦嘉鹏
+  name_en: Qin Jiapeng
+  student_id: ""  # 学号（如需要）
+  email: ""  # 电子邮件（如需要）
+
+# 学位信息 (Degree Information)
+degree:
+  type_zh: 硕士学位论文
+  type_en: Master's Thesis
+  level: Master
+  field_zh: 计算机科学
+  field_en: Computer Science
+
+# 机构信息 (Institution Information)
+institution:
+  name_zh: 里约热内卢联邦大学
+  name_en: Universidade Federal do Rio de Janeiro
+  abbreviation: UFRJ
+  department_zh: 计算机科学系
+  department_en: Department of Computer Science
+  city: Rio de Janeiro
+  country_zh: 巴西
+  country_en: Brazil
+
+# 指导老师 (Advisor)
+advisor:
+  name: Vitor Batista
+  title: Professor
+  department: Computer Science
+
+# 论文信息 (Thesis Information)
+thesis:
+  title_zh: IMDB影评情感分类的深度学习模型可解释性分析
+  title_en: "Interpretability Analysis of Deep Learning Models for IMDB Sentiment Classification"
+  subtitle_zh: 基于BERT的注意力机制、LIME和SHAP研究
+  subtitle_en: "A Study Based on BERT Attention Mechanism, LIME and SHAP"
+  
+  # 关键词
+  keywords_zh:
+    - 情感分析
+    - 深度学习
+    - 可解释性
+    - BERT
+    - 注意力机制
+    - LIME
+    - SHAP
+  
+  keywords_en:
+    - Sentiment Analysis
+    - Deep Learning
+    - Interpretability
+    - BERT
+    - Attention Mechanism
+    - LIME
+    - SHAP
+
+# 日期信息 (Date Information)
+dates:
+  submission: 2026-02  # 提交日期
+  defense: ""  # 答辩日期（待定）
+  approval: ""  # 批准日期（待定）
+
+# 论文统计 (Thesis Statistics)
+statistics:
+  chapters: 7
+  figures: 50+  # 预计
+  tables: 15+   # 预计
+  pages: ""     # 待完成后统计
+  words: ""     # 待完成后统计
+  references: 30+  # 预计
+
+# 摘要 (Abstract) - 待填写
+abstract:
+  zh: |
+    本研究针对IMDB影评数据集，系统地探索了深度学习模型（特别是BERT）在情感分类任务中的可解释性。
+    通过结合注意力机制可视化、LIME（局部可解释模型不可知解释）和SHAP（Shapley加性解释）三种互补的
+    可解释性方法，深入分析了BERT模型的决策过程和特征重要性模式。
+    
+    实验结果表明，BERT在IMDB测试集上达到了93.04%的准确率。可解释性分析揭示了模型的层级化注意力演变、
+    注意力头的功能专业化，以及模型对强情感词汇的显著依赖。研究发现模型在处理包含矛盾情感信号和转折
+    结构的评论时存在脆弱性，为模型改进指明了方向。
+    
+    本研究的贡献在于提供了一个多维度的可解释性分析框架，不仅有助于理解BERT在情感分类中的工作机制，
+    也为深度学习模型的可信度和实际应用提供了重要参考。
+  
+  en: |
+    This research systematically explores the interpretability of deep learning models, particularly BERT, 
+    in sentiment classification tasks using the IMDB movie review dataset. By combining three complementary 
+    interpretability methods—attention mechanism visualization, LIME (Local Interpretable Model-agnostic 
+    Explanations), and SHAP (SHapley Additive exPlanations)—we conduct an in-depth analysis of BERT's 
+    decision-making process and feature importance patterns.
+    
+    Experimental results show that BERT achieves 93.04% accuracy on the IMDB test set. The interpretability 
+    analysis reveals hierarchical attention evolution, functional specialization of attention heads, and 
+    the model's significant dependence on strong sentiment-bearing words. The study identifies model 
+    vulnerabilities in handling reviews with contradictory sentiment signals and contrastive structures, 
+    pointing toward directions for model improvement.
+    
+    The contribution of this research lies in providing a multi-dimensional interpretability analysis 
+    framework that not only helps understand BERT's working mechanism in sentiment classification but 
+    also provides important references for the trustworthiness and practical application of deep learning 
+    models.
+
+# 研究数据 (Research Data)
+research:
+  dataset: IMDB Movie Reviews
+  dataset_size: 50000
+  train_size: 20000
+  val_size: 2500
+  test_size: 2500
+  
+  model: BERT-base-uncased
+  model_parameters: 110M
+  
+  performance:
+    accuracy: 0.9304
+    f1_score: 0.9308
+    roc_auc: 0.9790
+  
+  gpu: NVIDIA GeForce RTX 5070 Ti (16GB)
+  framework: PyTorch 2.10.0
+  cuda_version: "13.0"
+
+# 版本控制 (Version Control)
+version:
+  thesis: "1.0"
+  last_updated: 2026-02-02
+  status: "In Progress"
+
+# 备注 (Notes)
+notes: |
+  本论文遵循ABNT（巴西技术标准协会）学术论文格式规范。
+  所有实验结果可重现，代码和数据已在GitHub仓库中公开。
