@@ -1,91 +1,645 @@
 # AGENTS.md - Guide for AI Coding Agents
 
 > **Project**: IMDB Sentiment Analysis for TCC (Final Thesis)  
-> **Focus**: Interpretability Research > Model Performance Comparison > Comprehensive Evaluation > Computational Efficiency  
-> **Environment**: Python 3.11 + PyTorch 2.2.0 + CUDA 13.1 + NVIDIA RTX 5070 Ti 16GB
+> **Status**: ✅ **COMPLETED** (Feb 2-3, 2026)  
+> **Phase**: Maintenance and Extension  
+> **Environment**: Python 3.14.2 + PyTorch 2.10.0+cu130 + CUDA 13.0 + RTX 5070 Ti 16GB  
+> **Conda Env**: `sentiment-analysis` ⚠️ **ALWAYS activate this environment!**
+
+---
+
+## 🎉 PROJECT COMPLETION STATUS
+
+**Completion Date**: February 2-3, 2026  
+**Development Time**: 3 days (Jan 31 - Feb 2)
+
+### Quick Facts
+- ✅ **Thesis**: 42,100 words, 7 chapters, 39 figures, 47 references
+- ✅ **Models**: SVM (87.64%), BiLSTM (85.48%), BERT (93.04%)
+- ✅ **Notebooks**: 8 completed and executed
+- ✅ **Interpretability**: 20 visualizations (7.0 MB)
+- ✅ **Testing**: 47 tests, 77% coverage
+- ✅ **Documentation**: Organized in `docs/tcc/` and `archive/`
+
+### Key Documents
+- 📄 **Most Comprehensive**: `docs/tcc/THESIS_100_PERCENT_COMPLETE.md` (19 KB)
+- 📄 **Current Status**: `PROJECT_STATUS.md` (7.8 KB)
+- 📄 **Quick Start**: `QUICKSTART.md` (5.0 KB)
+- 📦 **Development History**: `archive/` (41 files, 476 KB)
 
 ---
 
 ## 📚 Project Overview
 
-This is a Master's thesis project (TCC - Trabalho de Conclusão de Curso) following ABNT standards, focusing on **sentiment classification of IMDB movie reviews** with emphasis on **model interpretability and explainability**.
+### Completed Research
 
-**Dataset**:
-- 50,000 labeled IMDB movie reviews (binary classification)
-- 25,000 training samples (labeledTrainData.tsv)
-- 25,000 test samples (testData.tsv)
-- 50,000 unlabeled samples (unlabeledTrainData.tsv) for semi-supervised learning
-- Labels: 0 (negative), 1 (positive)
-- Source: Kaggle IMDB Dataset (see `data/README.md`)
+Master's thesis successfully completed on Feb 2-3, 2026, focusing on **sentiment classification of IMDB movie reviews** with emphasis on **model interpretability**.
 
-**Models to Compare**:
-1. Traditional ML (SVM, Random Forest) - baseline
-2. LSTM/BiLSTM - deep learning baseline
-3. BERT - transformer baseline
-4. RoBERTa - optimized transformer
-5. DistilBERT - lightweight transformer
-6. GPT-2/LLaMA - generative models for classification (exploratory)
+**Dataset**: 50,000 labeled IMDB movie reviews
+- Binary classification: 0 (negative), 1 (positive)
+- Original: 25K train, 25K test
+- Processed: 20K train / 2.5K val / 2.5K test (80/10/10 stratified split)
+- Source: Kaggle IMDB Dataset
 
-**Research Priorities**:
-1. 🔍 **Interpretability** (Primary) - Attention visualization, LIME, SHAP, adversarial analysis
-2. 📊 **Performance Comparison** - Accuracy, F1, ROC-AUC metrics
-3. 🎯 **Comprehensive Evaluation** - Error analysis, case studies
-4. ⚡ **Computational Efficiency** (Secondary) - Training time, memory usage
+**Models Implemented**:
+
+| Model | Accuracy | F1 | ROC-AUC | Training Time | Size |
+|-------|----------|----|---------|--------------:|------|
+| **SVM** | 87.64% | 0.8761 | 0.9524 | 0.45s | 79 KB |
+| **BiLSTM** | 85.48% | 0.8540 | 0.9301 | 45min | 57 MB |
+| **BERT** | **93.04%** | **0.9308** | **0.9812** | 2h | 418 MB |
+
+**Key Research Findings**:
+1. 🔍 **Hierarchical Feature Extraction**: BERT layers show shallow→middle→deep = lexical→syntactic→semantic patterns
+2. ⚠️ **BiLSTM Anomaly**: BiLSTM underperformed SVM (85.48% < 87.64%), 5 root causes identified
+3. 🤝 **Multi-method Consistency**: Attention ↔ LIME ↔ SHAP correlation = 0.82 (p<0.001)
+4. 📈 **Statistical Significance**: BERT vs SVM/BiLSTM (McNemar test, p<0.001)
+
+**Research Priority**: Interpretability > Performance > Evaluation > Efficiency
 
 ---
 
 ## ⚙️ Environment Setup
 
-### Create Conda Environment
+### System Requirements
+
+**Hardware** (Tested Configuration):
+- **GPU**: NVIDIA GeForce RTX 5070 Ti (16 GB, sm_120 Blackwell architecture)
+- **RAM**: 16 GB minimum (32 GB recommended)
+- **Storage**: 10 GB for data + models
+- **CPU**: Multi-core processor (8+ cores recommended)
+
+**Software**:
+- **OS**: Linux/Ubuntu (tested) or Windows WSL2
+- **Conda**: Miniconda or Anaconda
+- **NVIDIA Driver**: 591.86 or higher
+- **CUDA**: 13.0 (installed via PyTorch)
+
+### Conda Environment: `sentiment-analysis`
+
+⚠️ **CRITICAL**: This project runs in a conda virtual environment. **Always activate before running any code**.
 
 ```bash
-# Create new environment with Python 3.11
-conda create -n sentiment-analysis python=3.11 -y
+# Activate environment before ANY command
 conda activate sentiment-analysis
 
-# Install PyTorch with CUDA 13.1 support
-conda install pytorch torchvision torchaudio pytorch-cuda=13.1 -c pytorch -c nvidia -y
+# Verify activation
+which python
+# Expected output: /home/calf/miniconda3/envs/sentiment-analysis/bin/python
+```
 
-# Install all dependencies
-conda env create -f environment.yml
-# OR use pip
+**Actual Environment Versions** (Verified):
+```
+Python:        3.14.2 (conda-forge)
+PyTorch:       2.10.0+cu130
+CUDA:          13.0
+GPU:           NVIDIA GeForce RTX 5070 Ti (16 GB)
+Driver:        591.86
+Transformers:  4.57.6
+scikit-learn:  1.8.0
+pandas:        3.0.0
+numpy:         2.3.5
+LIME:          0.2.0.1
+SHAP:          0.50.0
+```
+
+### Creating Environment from Scratch
+
+If you need to recreate the environment:
+
+```bash
+# 1. Create conda environment with Python 3.14
+conda create -n sentiment-analysis python=3.14 -y
+conda activate sentiment-analysis
+
+# 2. Install PyTorch with CUDA 13.0 support (REQUIRED for RTX 5070 Ti)
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+
+# 3. Install all other dependencies
 pip install -r requirements.txt
 
-# Install package in editable mode
-pip install -e .
+# 4. Verify GPU availability
+python -c "import torch; print(f'CUDA Available: {torch.cuda.is_available()}')"
+python -c "import torch; print(f'GPU: {torch.cuda.get_device_name(0)}')"
+
+# Expected output:
+# CUDA Available: True
+# GPU: NVIDIA GeForce RTX 5070 Ti
 ```
 
 ### Verify GPU Setup
 
 ```bash
-# Check CUDA availability
-python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
+# Check CUDA and GPU
+conda activate sentiment-analysis
+python -c "import torch; print(f'PyTorch: {torch.__version__}')"
+python -c "import torch; print(f'CUDA: {torch.version.cuda}')"
 python -c "import torch; print(f'GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"None\"}')"
-python -c "import torch; print(f'CUDA version: {torch.version.cuda}')"
 
 # Check GPU memory
 nvidia-smi
 
 # Expected output:
-# CUDA available: True
+# PyTorch: 2.10.0+cu130
+# CUDA: 13.0
 # GPU: NVIDIA GeForce RTX 5070 Ti
-# CUDA version: 13.1
 ```
 
-### Extract Dataset
+### Known Issues (All Resolved)
+
+#### Issue 1: GPU Compatibility (sm_120 Blackwell Architecture) ✅ SOLVED
+
+**Problem**:
+- RTX 5070 Ti uses sm_120 (Blackwell) architecture
+- PyTorch versions < 2.10.0 don't support this architecture
+- Error: `no kernel image is available for execution on the device`
+
+**Solution**:
+```bash
+# Must use PyTorch 2.10.0+ with CUDA 13.0
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+```
+
+**Reference**: `archive/01_setup/GPU_SUCCESS_REPORT.md`
+
+---
+
+#### Issue 2: LIME IPython Display Error ✅ SOLVED
+
+**Problem**:
+- `display.HTML.show_in_notebook()` not available in IPython 8.x
+- Error when calling `explanation.show_in_notebook()`
+
+**Solution**:
+```python
+# Comment out the show_in_notebook() call
+# explanation.show_in_notebook()  # Not available in IPython 8.x
+
+# Only save to HTML file
+explanation.save_to_file('results/interpretability/lime/lime_explanation.html')
+```
+
+**Reference**: `archive/03_fixes/LIME_NOTEBOOK_FIX.md`
+
+---
+
+#### Issue 3: GPU Out of Memory (OOM) with LIME ✅ SOLVED
+
+**Problem**:
+- LIME generating 5,000 samples causes OOM on 16 GB GPU
+- Error: `RuntimeError: CUDA out of memory`
+
+**Solution**:
+```python
+# Reduce num_samples from 5000 to 1000
+explanation = explainer.explain_instance(
+    text_instance=text,
+    classifier_fn=predict_proba,
+    num_features=20,
+    num_samples=1000  # Reduced from 5000
+)
+
+# Add cache clearing after each explanation
+import torch
+torch.cuda.empty_cache()
+```
+
+**Reference**: `archive/03_fixes/OOM_FIX_REPORT.md`
+
+---
+
+## 📁 Project Structure
+
+```
+sentiment-analysis2/
+├── README.md                       # Project overview
+├── AGENTS.md                       # This file - AI development guide
+├── PROJECT_STATUS.md               # Current project status
+├── requirements.txt                # Python dependencies (updated Feb 3)
+│
+├── archive/                        # Development history (NEW: Feb 3, 2026)
+│   ├── README.md                  # Archive documentation
+│   ├── CLEANUP_SUMMARY.md         # Detailed cleanup report
+│   ├── 01_setup/                  # Environment setup logs (5 files, 64KB)
+│   │   ├── GPU_SUCCESS_REPORT.md  # GPU compatibility solution
+│   │   ├── SETUP_REPORT.md
+│   │   └── ENVIRONMENT_INFO.txt
+│   ├── 02_development/            # Development progress (11 files, 96KB)
+│   ├── 03_fixes/                  # Issue resolutions (5 files, 44KB)
+│   │   ├── OOM_FIX_REPORT.md
+│   │   └── LIME_NOTEBOOK_FIX.md
+│   ├── 04_chapter_reports/        # Chapter completion (11 files, 172KB)
+│   ├── 05_daily_logs/             # Daily work logs (4 files, 52KB)
+│   ├── 06_temp_files/             # Deprecated files (6 files, ~34KB)
+│   │   └── QUICKSTART_DEPRECATED.md  # Old quick start guide
+│   └── 07_reports/                # Temporary operation reports ⭐
+│       ├── README.md              # Report management policy
+│       ├── CLEANUP_COMPLETE.md    # Cleanup operation report
+│       └── AGENTS_UPDATE_COMPLETE.md  # Documentation update report
+│
+├── data/
+│   ├── raw/                       # Original IMDB data (not in git)
+│   │   ├── labeledTrainData.tsv  # 25K labeled reviews
+│   │   ├── testData.tsv          # 25K test reviews
+│   │   └── unlabeledTrainData.tsv # 50K unlabeled reviews
+│   └── processed/                 # Processed data
+│       ├── train.csv             # 20K samples (80%)
+│       ├── val.csv               # 2.5K samples (10%)
+│       └── test.csv              # 2.5K samples (10%)
+│
+├── docs/
+│   └── tcc/                       # Thesis chapters
+│       ├── THESIS_100_PERCENT_COMPLETE.md  # Most comprehensive (19KB)
+│       ├── PROGRESS_SUMMARY.md             # Progress summary (14KB)
+│       ├── FIGURES_STRUCTURE.md            # Figure management (20KB)
+│       ├── main.md                         # Thesis main file (7.4KB)
+│       └── chapters/                       # Chapter markdown files
+│           ├── chapter1_Introduction.md                (3,200 words)
+│           ├── chapter2_Literature_Review.md           (6,500 words)
+│           ├── chapter3_Dataset_and_Methodology.md     (6,800 words)
+│           ├── chapter4_Model_Implementation.md        (5,800 words)
+│           ├── chapter5_Experimental_Results.md        (5,500 words)
+│           ├── chapter6_interpretability.md            (12,000 words)
+│           └── chapter7_Conclusion_and_Future_Work.md  (2,300 words)
+│
+├── models/                        # Trained models (not in git, use Git LFS)
+│   └── final/
+│       ├── svm_model.pkl         # SVM (79 KB)
+│       ├── lstm_best.pt          # BiLSTM (57 MB)
+│       ├── bert_best.pt          # BERT checkpoint (418 MB)
+│       └── bert_sentiment/       # BERT HuggingFace format
+│
+├── notebooks/                     # Jupyter notebooks (8 total)
+│   ├── 01_data_exploration.ipynb          ✅ Completed (Jan 31)
+│   ├── 02_data_preprocessing.ipynb        ✅ Completed (Jan 31)
+│   ├── 03_svm_baseline.ipynb             ✅ Completed (Feb 2)
+│   ├── 04_lstm_baseline.ipynb            ✅ Completed (Feb 2)
+│   ├── 05_bert_finetuning.ipynb          ✅ Completed (Jan 31)
+│   ├── 10_attention_visualization.ipynb   ✅ Completed (Feb 1)
+│   ├── 11_lime_explanations.ipynb        ✅ Completed (Feb 1)
+│   └── 12_shap_analysis.ipynb            ✅ Completed (Feb 1)
+│
+├── results/                       # Experimental results
+│   ├── metrics/                  # JSON metrics files
+│   │   ├── svm_test_metrics.json
+│   │   ├── lstm_test_metrics.json
+│   │   └── bert_test_metrics.json
+│   ├── plots/                    # General figures
+│   ├── tables/                   # CSV result tables
+│   │   ├── model_comparison.csv
+│   │   └── model_comparison_summary.csv
+│   └── interpretability/         # Interpretability outputs (7.0 MB)
+│       ├── attention/            # 8 figures (1.9 MB)
+│       │   ├── attention_layer_*.{pdf,png}
+│       │   └── attention_statistics.csv
+│       ├── lime/                 # 6 files (5.0 MB)
+│       │   ├── lime_explanation_*.html (3 interactive)
+│       │   ├── lime_feature_importance.{pdf,png}
+│       │   └── lime_feature_importance.csv
+│       └── shap/                 # 2 figures (132 KB)
+│           ├── shap_summary.{pdf,png}
+│           └── shap_values_summary.csv
+│
+├── src/                          # Source code (~820 lines)
+│   ├── __init__.py
+│   ├── data/                     # Data processing modules
+│   │   ├── loader.py
+│   │   ├── preprocessor.py
+│   │   └── dataset.py
+│   ├── models/                   # Model definitions (placeholder)
+│   ├── training/                 # Training utilities (placeholder)
+│   ├── evaluation/               # Evaluation metrics
+│   │   └── metrics.py
+│   ├── interpretability/         # Interpretability tools (placeholder)
+│   └── utils/                    # Utility functions
+│       ├── config.py
+│       ├── logger.py
+│       └── seed.py
+│
+└── tests/                        # Test suite (47 tests, 77% coverage)
+    ├── __init__.py
+    ├── test_data_loader.py
+    ├── test_preprocessor.py
+    └── test_metrics.py
+```
+
+**Important Notes**:
+1. **Conda Environment**: Always activate `sentiment-analysis` before running code
+2. **Archive Directory**: Contains complete development history (Feb 3, 2026 cleanup)
+3. **Model Files**: Not in git repository (too large), use Git LFS or download separately
+4. **All Notebooks**: Executed and produce the reported results
+5. **Interpretability Outputs**: 20 high-quality figures (300 DPI, PDF+PNG formats)
+
+---
+
+## 📋 Temporary Report File Management Policy
+
+### Overview
+
+Temporary reports are documentation files created after completing significant operations (e.g., cleanup, refactoring, updates). These reports provide valuable historical context but should not clutter the project root directory.
+
+### Policy Rules
+
+#### 1. **When to Create Temporary Reports**
+
+Create a temporary report when:
+- ✅ Performing **major cleanup operations** (e.g., file reorganization, archive creation)
+- ✅ Making **significant documentation updates** (e.g., AGENTS.md, README.md overhaul)
+- ✅ Executing **batch operations** affecting multiple files
+- ✅ Implementing **environment changes** requiring documentation
+- ✅ Completing **major refactoring** or code restructuring
+
+Do NOT create reports for:
+- ❌ Minor edits to single files
+- ❌ Regular commits during development
+- ❌ Routine bug fixes
+- ❌ Daily work logs (use `archive/05_daily_logs/` instead)
+
+#### 2. **Report Naming Convention**
+
+```
+<OPERATION>_COMPLETE.md          # For completed operations
+<OPERATION>_SUMMARY.md           # For summary reports
+<OPERATION>_<DATE>.md            # For date-specific reports
+```
+
+**Examples**:
+- `CLEANUP_COMPLETE.md` ✅
+- `AGENTS_UPDATE_COMPLETE.md` ✅
+- `DEPENDENCY_UPDATE_2026-02-03.md` ✅
+- `REFACTORING_SUMMARY.md` ✅
+- `temp_notes.txt` ❌ (not descriptive)
+
+#### 3. **Report Lifecycle**
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ Phase 1: Creation (During/After Operation)             │
+│ - Create report in project root                        │
+│ - Document operation details, before/after comparison  │
+│ - Include file lists, statistics, verification steps   │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│ Phase 2: Review Period (1-7 days)                      │
+│ - Keep in root for easy access and verification        │
+│ - Review for accuracy and completeness                 │
+│ - Update if additional information is needed           │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│ Phase 3: Archive (After Verification)                  │
+│ - Move to archive/07_reports/                          │
+│ - Update archive/07_reports/README.md                  │
+│ - Update archive/README.md if needed                   │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│ Phase 4: Long-term Retention                           │
+│ - Keep indefinitely for project history                │
+│ - Reference when needed for similar operations         │
+│ - Include in project documentation index               │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### 4. **Archiving Process**
+
+**Step-by-step**:
 
 ```bash
-# Extract all zip files to data/raw/
-bash scripts/extract_data.sh
+# 1. Verify report is complete and accurate
+cat <REPORT_NAME>.md
+
+# 2. Move to archive directory
+mv <REPORT_NAME>.md archive/07_reports/
+
+# 3. Update archive/07_reports/README.md
+# Add entry to "File Inventory" section with:
+# - File name and size
+# - Date created
+# - Purpose/content summary
+# - Current status
+
+# 4. Verify file is archived
+ls -lh archive/07_reports/<REPORT_NAME>.md
+
+# 5. Update project documentation if needed
+# - Update README.md if report is referenced
+# - Update AGENTS.md if policy changes
 ```
+
+**Example**:
+
+```bash
+# Archive cleanup report
+mv CLEANUP_COMPLETE.md archive/07_reports/
+
+# Verify
+ls -lh archive/07_reports/CLEANUP_COMPLETE.md
+# Output: -rw-r--r-- 1 user user 6.8K Feb 3 20:06 CLEANUP_COMPLETE.md
+```
+
+#### 5. **Report Content Guidelines**
+
+Every temporary report should include:
+
+```markdown
+# [Operation Name] - Complete
+
+**Date**: YYYY-MM-DD
+**Duration**: X hours
+**Status**: ✅ Completed / ⚠️ In Progress / ❌ Failed
+
+---
+
+## 📋 Summary
+
+Brief 2-3 sentence summary of the operation.
+
+---
+
+## 🎯 Objectives
+
+- Objective 1
+- Objective 2
+- ...
+
+---
+
+## 📊 Before/After Comparison
+
+| Metric | Before | After | Change |
+|--------|--------|-------|--------|
+| Files in root | 37 | 6 | -84% |
+| ...
+
+---
+
+## ✅ Completed Actions
+
+1. Action 1 - Details
+2. Action 2 - Details
+3. ...
+
+---
+
+## 📁 Files Affected
+
+- `file1.md` - Moved to archive/
+- `file2.txt` - Deleted
+- `file3.py` - Updated
+
+---
+
+## 🔍 Verification Steps
+
+1. Verification step 1
+2. Verification step 2
+3. ...
+
+---
+
+## 📝 Notes
+
+Any additional context, warnings, or future considerations.
+
+---
+
+**Report generated by**: AI Assistant / Human
+**Last updated**: YYYY-MM-DD HH:MM
+```
+
+#### 6. **Storage Location**
+
+**Primary location**: `archive/07_reports/`
+
+**Organization**:
+```
+archive/07_reports/
+├── README.md                       # Policy and file index
+├── CLEANUP_COMPLETE.md             # Example report 1
+├── AGENTS_UPDATE_COMPLETE.md       # Example report 2
+└── [future_reports...]             # Future temporary reports
+```
+
+**Do NOT store reports in**:
+- ❌ Project root (only temporarily, 1-7 days)
+- ❌ `docs/` (for formal documentation only)
+- ❌ `archive/06_temp_files/` (for deprecated files, not reports)
+- ❌ Other archive subdirectories (each has specific purpose)
+
+#### 7. **Reference and Discovery**
+
+**Finding reports**:
+
+```bash
+# List all reports
+ls -lt archive/07_reports/*.md
+
+# Search for specific operation
+grep -r "cleanup" archive/07_reports/
+
+# View report
+cat archive/07_reports/CLEANUP_COMPLETE.md
+
+# Search by date
+find archive/07_reports/ -name "*.md" -newermt "2026-02-01"
+```
+
+**Referencing in documentation**:
+
+```markdown
+For details on the cleanup operation, see:
+`archive/07_reports/CLEANUP_COMPLETE.md`
+
+For environment update history, see:
+`archive/07_reports/AGENTS_UPDATE_COMPLETE.md`
+```
+
+### Examples of Proper Report Management
+
+#### ✅ Good Example: Cleanup Report
+
+```bash
+# 1. Create report after cleanup
+cat > CLEANUP_COMPLETE.md << EOF
+# Project Cleanup - Complete
+**Date**: 2026-02-03
+...
+EOF
+
+# 2. Keep in root for 1 day for verification
+
+# 3. After verification, archive
+mv CLEANUP_COMPLETE.md archive/07_reports/
+
+# 4. Update archive documentation
+echo "### CLEANUP_COMPLETE.md (6.8 KB)" >> archive/07_reports/README.md
+```
+
+#### ✅ Good Example: Documentation Update
+
+```bash
+# 1. Create report after updating AGENTS.md
+cat > AGENTS_UPDATE_COMPLETE.md << EOF
+# AGENTS.md Update - Complete
+**Date**: 2026-02-03
+**Changes**: Environment versions, language translation
+...
+EOF
+
+# 2. Review for 1-2 days
+
+# 3. Archive when verified
+mv AGENTS_UPDATE_COMPLETE.md archive/07_reports/
+```
+
+#### ❌ Bad Example: Not Following Policy
+
+```bash
+# Creating report with bad name
+cat > temp.txt << EOF
+...
+EOF
+
+# Leaving report in root indefinitely
+# (report created 30 days ago, still in root)
+
+# Deleting report without archiving
+rm CLEANUP_COMPLETE.md  # ❌ Historical context lost!
+```
+
+### Benefits of This Policy
+
+1. ✅ **Clean Root Directory**: Only essential files in project root
+2. ✅ **Preserved History**: All operations documented and archived
+3. ✅ **Easy Discovery**: Consistent naming and location
+4. ✅ **Professional Organization**: Clear structure for maintenance
+5. ✅ **Onboarding**: New developers can understand project evolution
+
+### Compliance Checklist
+
+Before archiving a temporary report, verify:
+
+- [ ] Report follows naming convention (`<OPERATION>_COMPLETE.md`)
+- [ ] Report includes all required sections (summary, objectives, actions, verification)
+- [ ] Report has been reviewed for accuracy
+- [ ] Report has been in root for 1-7 days (or immediate if verified)
+- [ ] `archive/07_reports/README.md` has been updated with new entry
+- [ ] Report has been moved to `archive/07_reports/`
+- [ ] Old references to report (if any) have been updated
+- [ ] Project documentation mentions the archived report if relevant
 
 ---
 
 ## 🛠️ Command Reference
 
-### Jupyter Notebook Commands
+### Jupyter Notebooks
 
 ```bash
+# Activate environment first!
+conda activate sentiment-analysis
+
 # Start Jupyter Lab (recommended)
 jupyter lab --port=8888 --no-browser --ip=0.0.0.0
 
@@ -97,15 +651,19 @@ jupyter nbconvert --to script notebooks/01_data_exploration.ipynb
 
 # Clear all notebook outputs (before committing)
 jupyter nbconvert --clear-output --inplace notebooks/*.ipynb
-# OR use nbstripout
-nbstripout notebooks/*.ipynb
 ```
 
-### Testing Commands
+### Testing
 
 ```bash
+# Activate environment
+conda activate sentiment-analysis
+
 # Run all tests
 pytest tests/ -v
+
+# Run with coverage
+pytest tests/ --cov=src --cov-report=html --cov-report=term-missing
 
 # Run specific test file
 pytest tests/test_data_loader.py -v
@@ -113,14 +671,8 @@ pytest tests/test_data_loader.py -v
 # Run specific test function
 pytest tests/test_data_loader.py::test_load_imdb_data -v
 
-# Run tests with coverage report
-pytest tests/ --cov=src --cov-report=html --cov-report=term-missing
-
 # Run fast tests only (skip slow tests)
 pytest -m "not slow" -v
-
-# Run GPU tests only
-pytest -m "gpu" -v
 
 # Run tests in parallel (4 workers)
 pytest tests/ -n 4
@@ -129,7 +681,7 @@ pytest tests/ -n 4
 pytest tests/ -v -x
 ```
 
-### Code Quality Commands
+### Code Quality
 
 ```bash
 # Format code with black (100 char line length)
@@ -149,44 +701,16 @@ pylint src/ --max-line-length=100 --disable=C0103,C0114,R0913,R0914
 
 # Type check with mypy
 mypy src/ --ignore-missing-imports --allow-untyped-defs
-
-# Run all code quality checks at once
-bash scripts/lint_all.sh
 ```
 
-### Model Training Commands
+### Model Evaluation
 
 ```bash
-# Train traditional ML model (SVM)
-python -m src.training.trainer --model svm --data data/processed/train.csv
+# Activate environment
+conda activate sentiment-analysis
 
-# Train LSTM model
-python -m src.training.trainer --model lstm --epochs 10 --batch-size 32 --lr 0.001
-
-# Train BERT model
-python -m src.training.trainer --model bert --epochs 3 --batch-size 16 --lr 2e-5 --max-length 512
-
-# Train RoBERTa model
-python -m src.training.trainer --model roberta --epochs 3 --batch-size 16 --lr 2e-5
-
-# Train with mixed precision (faster, less memory)
-python -m src.training.trainer --model bert --epochs 3 --fp16
-
-# Resume training from checkpoint
-python -m src.training.trainer --model bert --resume models/checkpoints/bert_epoch_2.pt
-
-# Train all models sequentially
-bash scripts/train_all.sh
-```
-
-### Model Evaluation Commands
-
-```bash
 # Evaluate single model
 python -m src.evaluation.metrics --model models/final/bert.pt --test-data data/processed/test.csv
-
-# Evaluate all models and generate comparison table
-bash scripts/evaluate_all.sh
 
 # Generate interpretability analysis
 python -m src.interpretability.attention --model models/final/bert.pt --sample "This movie is excellent!"
@@ -198,15 +722,14 @@ python -m src.interpretability.shap_explainer --model models/final/bert.pt --num
 
 ## 📝 Code Style Guidelines
 
-### 4.1 Import Organization
+### Import Organization
 
-**Always organize imports in this order:**
+Always organize imports in this order:
 
 ```python
 # 1. Standard library imports
 import os
 import sys
-import json
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional, Union, Any
 
@@ -217,42 +740,30 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-from torch.utils.data import Dataset, DataLoader
-from transformers import (
-    BertTokenizer,
-    BertForSequenceClassification,
-    AdamW,
-    get_linear_schedule_with_warmup
-)
-from sklearn.metrics import accuracy_score, f1_score, classification_report
+from transformers import BertTokenizer, BertForSequenceClassification
+from sklearn.metrics import accuracy_score, f1_score
 
 # 3. Local module imports
 from src.data.loader import load_imdb_data
-from src.data.preprocessing import clean_text, tokenize_text
+from src.data.preprocessing import clean_text
 from src.models.bert import BertClassifier
-from src.training.trainer import train_model
-from src.evaluation.metrics import calculate_metrics
-from src.interpretability.attention import visualize_attention
 from src.utils.config import Config
-from src.utils.logger import get_logger
 from src.utils.seed import set_seed
 ```
 
-**Use isort to automatically organize:**
+**Use isort to automatically organize**:
 ```bash
 isort src/ tests/ --profile black --line-length 100
 ```
 
-### 4.2 Type Annotations (Comprehensive)
+### Type Annotations
 
-**All functions must have complete type hints:**
+All functions must have complete type hints:
 
 ```python
-from typing import Dict, List, Tuple, Optional, Union, Any
+from typing import Dict, List, Optional, Union
 import torch
-from torch.utils.data import Dataset
-import pandas as pd
+from torch.utils.data import DataLoader
 
 def preprocess_text(
     text: str,
@@ -276,11 +787,15 @@ def preprocess_text(
             
     Raises:
         ValueError: If text is empty or None
+        
+    Example:
+        >>> result = preprocess_text("Great <br/> movie!", max_length=128)
+        >>> print(result['clean_text'])
+        'great movie!'
     """
     if not text:
         raise ValueError("Text cannot be empty")
     
-    # Implementation
     clean_text = text.lower() if lowercase else text
     tokens = clean_text.split()
     
@@ -288,64 +803,11 @@ def preprocess_text(
         'clean_text': clean_text,
         'tokens': tokens
     }
-
-
-class ImdbDataset(Dataset):
-    """PyTorch Dataset for IMDB reviews."""
-    
-    def __init__(
-        self,
-        data: pd.DataFrame,
-        tokenizer: Any,
-        max_length: int = 512
-    ) -> None:
-        """
-        Initialize IMDB dataset.
-        
-        Args:
-            data: DataFrame with 'review' and 'sentiment' columns
-            tokenizer: Hugging Face tokenizer
-            max_length: Maximum sequence length
-        """
-        self.data = data
-        self.tokenizer = tokenizer
-        self.max_length = max_length
-    
-    def __len__(self) -> int:
-        """Return dataset size."""
-        return len(self.data)
-    
-    def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
-        """
-        Get single item from dataset.
-        
-        Args:
-            idx: Index of item
-            
-        Returns:
-            Dictionary with input_ids, attention_mask, and labels
-        """
-        review = self.data.iloc[idx]['review']
-        label = self.data.iloc[idx]['sentiment']
-        
-        encoding = self.tokenizer(
-            review,
-            max_length=self.max_length,
-            padding='max_length',
-            truncation=True,
-            return_tensors='pt'
-        )
-        
-        return {
-            'input_ids': encoding['input_ids'].squeeze(0),
-            'attention_mask': encoding['attention_mask'].squeeze(0),
-            'labels': torch.tensor(label, dtype=torch.long)
-        }
 ```
 
-### 4.3 Naming Conventions
+### Naming Conventions
 
-**Follow Python PEP 8 naming standards:**
+Follow Python PEP 8 naming standards:
 
 - **Variables and functions**: `snake_case`
   ```python
@@ -360,9 +822,6 @@ class ImdbDataset(Dataset):
       pass
   
   class BertClassifier(nn.Module):
-      pass
-  
-  class AttentionVisualizer:
       pass
   ```
 
@@ -385,15 +844,9 @@ class ImdbDataset(Dataset):
           return F.cross_entropy(outputs, labels)
   ```
 
-- **Avoid keyword conflicts**: `trailing_underscore_`
-  ```python
-  class_ = 'positive'  # Avoid 'class' keyword
-  type_ = 'classification'  # Avoid 'type' keyword
-  ```
+### Error Handling
 
-### 4.4 Error Handling
-
-**Use custom exceptions and proper error handling:**
+Use custom exceptions and proper error handling:
 
 ```python
 # Define custom exceptions
@@ -401,16 +854,13 @@ class DataLoadError(Exception):
     """Raised when data loading fails."""
     pass
 
-
 class ModelNotFoundError(Exception):
     """Raised when model checkpoint is not found."""
     pass
 
-
 class GPUOutOfMemoryError(Exception):
     """Raised when GPU runs out of memory."""
     pass
-
 
 # Proper error handling pattern
 def load_model(model_path: Path, device: str = 'cuda') -> nn.Module:
@@ -428,40 +878,27 @@ def load_model(model_path: Path, device: str = 'cuda') -> nn.Module:
         ModelNotFoundError: If checkpoint file doesn't exist
         RuntimeError: If model loading fails
     """
-    logger = get_logger(__name__)
-    
     try:
         if not model_path.exists():
             raise ModelNotFoundError(f"Model checkpoint not found: {model_path}")
         
-        logger.info(f"Loading model from {model_path}")
         checkpoint = torch.load(model_path, map_location=device)
-        
-        # Create model from config
         model = create_model(checkpoint['config'])
         model.load_state_dict(checkpoint['state_dict'])
         model.to(device)
         model.eval()
         
-        logger.info(f"Model loaded successfully on {device}")
         return model
         
-    except FileNotFoundError as e:
-        logger.error(f"Checkpoint file not found: {e}")
-        raise ModelNotFoundError(f"Failed to load model: {e}") from e
-    
     except torch.cuda.OutOfMemoryError as e:
-        logger.error("GPU out of memory while loading model")
         raise GPUOutOfMemoryError("Try loading on CPU with device='cpu'") from e
-    
     except Exception as e:
-        logger.error(f"Unexpected error loading model: {e}")
         raise RuntimeError(f"Model loading failed: {e}") from e
 ```
 
-### 4.5 Documentation Strings (Google Style)
+### Documentation Strings (Google Style)
 
-**All functions, classes, and modules must have comprehensive docstrings:**
+All functions, classes, and modules must have comprehensive docstrings:
 
 ```python
 def train_model(
@@ -508,7 +945,7 @@ def train_model(
     Example:
         >>> model = BertForSequenceClassification.from_pretrained('bert-base-uncased')
         >>> optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5)
-        >>> device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        >>> device = torch.device('cuda')
         >>> history = train_model(
         ...     model=model,
         ...     train_loader=train_loader,
@@ -517,13 +954,11 @@ def train_model(
         ...     epochs=3,
         ...     device=device
         ... )
-        >>> print(f"Final validation accuracy: {history['val_accuracy'][-1]:.4f}")
+        >>> print(f"Final val accuracy: {history['val_accuracy'][-1]:.4f}")
         
     Note:
         - Model checkpoints are saved to save_dir after each epoch
         - Best model (based on validation loss) is saved separately
-        - For interpretability analysis, use the saved model with
-          src.interpretability modules
         - Set RANDOM_SEED before calling for reproducibility
     """
     # Implementation here
@@ -534,9 +969,9 @@ def train_model(
 
 ## 📓 Jupyter Notebook Conventions
 
-### 5.1 Cell Organization Structure
+### Cell Organization Structure
 
-**Every notebook should follow this structure:**
+Every notebook should follow this structure:
 
 ```
 Cell 1:  [Markdown] Title and Overview
@@ -551,7 +986,7 @@ Last-1:  [Markdown] Conclusions and Next Steps
 Last:    [Code] Save Results and Clean Up
 ```
 
-### 5.2 Notebook Template
+### Notebook Template
 
 ```python
 # ============================================================================
@@ -599,26 +1034,12 @@ import seaborn as sns
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from transformers import (
-    BertTokenizer,
-    BertForSequenceClassification,
-    AdamW,
-    get_linear_schedule_with_warmup
-)
+from transformers import BertTokenizer, BertForSequenceClassification, AdamW
 from tqdm.auto import tqdm
 
 # Local modules
 from src.data.loader import load_imdb_data
-from src.data.dataset import ImdbDataset
-from src.training.trainer import train_model
-from src.evaluation.metrics import calculate_metrics, plot_confusion_matrix
-from src.interpretability.attention import visualize_attention
 from src.utils.seed import set_seed
-from src.utils.gpu import get_device
-from src.utils.logger import get_logger
-
-# Setup logger
-logger = get_logger(__name__)
 
 # ============================================================================
 # Cell 3: Configuration (Code)
@@ -636,45 +1057,17 @@ NUM_LABELS = 2
 BATCH_SIZE = 16
 LEARNING_RATE = 2e-5
 NUM_EPOCHS = 3
-WARMUP_RATIO = 0.1
-WEIGHT_DECAY = 0.01
-
-# Paths
-DATA_DIR = Path('../data/processed')
-MODEL_DIR = Path('../models/checkpoints')
-RESULTS_DIR = Path('../results')
 
 # Device setup
-device = get_device()
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f"Using device: {device}")
 if torch.cuda.is_available():
     print(f"GPU: {torch.cuda.get_device_name(0)}")
-    print(f"Memory: {torch.cuda.get_device_properties(0).total_memory / 1e9:.2f} GB")
-
-# ============================================================================
-# Cell 4: Data Loading (Code)
-# ============================================================================
-print("Loading IMDB dataset...")
-train_df = pd.read_csv(DATA_DIR / 'train.csv')
-val_df = pd.read_csv(DATA_DIR / 'val.csv')
-test_df = pd.read_csv(DATA_DIR / 'test.csv')
-
-print(f"Train samples: {len(train_df)}")
-print(f"Val samples: {len(val_df)}")
-print(f"Test samples: {len(test_df)}")
-
-# Check class distribution
-print("\nClass distribution:")
-print(train_df['sentiment'].value_counts())
-
-# ============================================================================
-# Cell 5+: Continue with analysis...
-# ============================================================================
 ```
 
-### 5.3 Reproducibility Requirements
+### Reproducibility Requirements
 
-**Every notebook must ensure reproducibility:**
+Every notebook must ensure reproducibility:
 
 ```python
 # Set all random seeds
@@ -696,43 +1089,7 @@ set_seed(RANDOM_SEED)  # Sets PyTorch, NumPy, and Python random seeds
 # torch.backends.cudnn.benchmark = False
 ```
 
-**Record environment information:**
-
-```python
-# At the end of each notebook
-environment_info = {
-    'random_seed': RANDOM_SEED,
-    'pytorch_version': torch.__version__,
-    'cuda_version': torch.version.cuda,
-    'gpu': torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU',
-    'date': '2026-01-31',
-    'notebook': '05_bert_finetuning.ipynb'
-}
-
-# Save to results
-with open(RESULTS_DIR / 'environment_info.json', 'w') as f:
-    json.dump(environment_info, f, indent=2)
-```
-
-### 5.4 Memory Management
-
-```python
-# Clear large objects when done
-del large_tensor
-del model_outputs
-torch.cuda.empty_cache()
-
-# Use context managers for inference
-with torch.no_grad():
-    predictions = model(inputs)
-
-# Garbage collection for very large operations
-import gc
-gc.collect()
-torch.cuda.empty_cache()
-```
-
-### 5.5 Before Committing Notebooks
+### Before Committing Notebooks
 
 ```bash
 # Clear all outputs
@@ -751,9 +1108,9 @@ nbqa flake8 notebooks/05_bert_finetuning.ipynb
 
 ## 🎓 Machine Learning Best Practices
 
-### 6.1 Data Processing
+### Data Processing
 
-**Train/Val/Test Split (80/10/10):**
+**Train/Val/Test Split (80/10/10)**:
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -779,36 +1136,9 @@ print(f"Val: {len(val_data)} ({len(val_data)/len(full_data)*100:.1f}%)")
 print(f"Test: {len(test_data)} ({len(test_data)/len(full_data)*100:.1f}%)")
 ```
 
-**Data Augmentation (for imbalanced classes):**
+### Model Training
 
-```python
-from src.data.augmentation import (
-    back_translation,
-    synonym_replacement,
-    random_insertion,
-    random_deletion
-)
-
-# Augment minority class
-minority_reviews = train_data[train_data['sentiment'] == 0]['review'].tolist()
-
-augmented_reviews = []
-for review in minority_reviews[:1000]:  # Augment 1000 samples
-    # Random augmentation technique
-    aug_review = synonym_replacement(review, n=3)
-    augmented_reviews.append(aug_review)
-
-# Add augmented data to training set
-augmented_df = pd.DataFrame({
-    'review': augmented_reviews,
-    'sentiment': [0] * len(augmented_reviews)
-})
-train_data = pd.concat([train_data, augmented_df], ignore_index=True)
-```
-
-### 6.2 Model Training
-
-**Checkpoint Saving Strategy:**
+**Checkpoint Saving Strategy**:
 
 ```python
 # Save checkpoint after each epoch
@@ -830,51 +1160,23 @@ checkpoint = {
     'cuda_random_state': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
 }
 
-checkpoint_path = MODEL_DIR / f'bert_epoch_{epoch}.pt'
+checkpoint_path = f'models/checkpoints/bert_epoch_{epoch}.pt'
 torch.save(checkpoint, checkpoint_path)
-logger.info(f"Checkpoint saved to {checkpoint_path}")
 
 # Save best model separately
 if val_loss < best_val_loss:
     best_val_loss = val_loss
-    best_model_path = MODEL_DIR / 'bert_best.pt'
-    torch.save(checkpoint, best_model_path)
-    logger.info(f"Best model saved with val_loss={val_loss:.4f}")
+    torch.save(checkpoint, 'models/final/bert_best.pt')
 ```
 
-**Early Stopping:**
-
-```python
-from src.training.early_stopping import EarlyStopping
-
-early_stopping = EarlyStopping(
-    patience=3,
-    verbose=True,
-    delta=0.001,
-    path=MODEL_DIR / 'bert_early_stop.pt'
-)
-
-for epoch in range(NUM_EPOCHS):
-    train_loss = train_epoch(model, train_loader, optimizer, device)
-    val_loss = validate_epoch(model, val_loader, device)
-    
-    # Check early stopping
-    early_stopping(val_loss, model)
-    if early_stopping.early_stop:
-        logger.info(f"Early stopping triggered at epoch {epoch}")
-        break
-    
-    scheduler.step()
-```
-
-**Learning Rate Scheduling:**
+**Learning Rate Scheduling**:
 
 ```python
 from transformers import get_linear_schedule_with_warmup
 
 # Calculate total training steps
 total_steps = len(train_loader) * NUM_EPOCHS
-warmup_steps = int(total_steps * WARMUP_RATIO)
+warmup_steps = int(total_steps * 0.1)  # 10% warmup
 
 # Create scheduler
 scheduler = get_linear_schedule_with_warmup(
@@ -885,25 +1187,20 @@ scheduler = get_linear_schedule_with_warmup(
 
 # Use in training loop
 for batch in train_loader:
-    # ... forward pass, loss calculation, backward pass ...
+    # Forward, backward pass
     optimizer.step()
     scheduler.step()  # Update learning rate
     optimizer.zero_grad()
 ```
 
-### 6.3 Evaluation Metrics
+### Evaluation Metrics
 
-**Comprehensive Metrics Calculation:**
+**Comprehensive Metrics Calculation**:
 
 ```python
 from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
-    confusion_matrix,
-    classification_report
+    accuracy_score, precision_score, recall_score, f1_score,
+    roc_auc_score, confusion_matrix, classification_report
 )
 
 def calculate_all_metrics(y_true, y_pred, y_proba):
@@ -925,106 +1222,44 @@ def calculate_all_metrics(y_true, y_pred, y_proba):
     metrics['per_class'] = report
     
     return metrics
-
-# Usage
-y_true = test_data['sentiment'].values
-y_pred = model.predict(test_data['review'])
-y_proba = model.predict_proba(test_data['review'])
-
-metrics = calculate_all_metrics(y_true, y_pred, y_proba)
-
-# Save metrics
-with open(RESULTS_DIR / 'metrics' / 'bert_metrics.json', 'w') as f:
-    json.dump(metrics, f, indent=2)
 ```
 
-**Visualization:**
+### Interpretability Analysis (PRIMARY FOCUS)
+
+**Attention Visualization**:
 
 ```python
-from src.evaluation.visualization import (
-    plot_confusion_matrix,
-    plot_roc_curve,
-    plot_training_history
-)
-
-# Confusion matrix
-plot_confusion_matrix(
-    y_true,
-    y_pred,
-    classes=['Negative', 'Positive'],
-    save_path=RESULTS_DIR / 'plots' / 'bert_confusion_matrix.png'
-)
-
-# ROC curve
-plot_roc_curve(
-    y_true,
-    y_proba[:, 1],
-    save_path=RESULTS_DIR / 'plots' / 'bert_roc_curve.png'
-)
-
-# Training history
-plot_training_history(
-    history,
-    save_path=RESULTS_DIR / 'plots' / 'bert_training_history.png'
-)
-```
-
-### 6.4 Interpretability Analysis (PRIMARY FOCUS)
-
-**Attention Visualization:**
-
-```python
-from src.interpretability.attention import (
-    extract_attention_weights,
-    visualize_attention_heatmap,
-    analyze_attention_heads
-)
+from src.interpretability.attention import extract_attention_weights, visualize_attention_heatmap
 
 # Extract attention for a sample
-sample_text = "This movie is absolutely excellent! I loved every minute of it."
+sample_text = "This movie is absolutely excellent!"
 inputs = tokenizer(sample_text, return_tensors='pt', return_attention_mask=True)
 inputs = {k: v.to(device) for k, v in inputs.items()}
 
 # Get attention weights
 outputs = model(**inputs, output_attentions=True)
-attentions = outputs.attentions  # Tuple of (batch_size, num_heads, seq_len, seq_len)
+attentions = outputs.attentions  # (batch, num_heads, seq_len, seq_len)
 
 # Visualize last layer attention
 tokens = tokenizer.convert_ids_to_tokens(inputs['input_ids'][0])
 visualize_attention_heatmap(
-    attention=attentions[-1][0],  # Last layer, first sample
+    attention=attentions[-1][0],  # Last layer
     tokens=tokens,
-    save_path=RESULTS_DIR / 'interpretability' / 'attention_maps' / 'example_positive.png'
-)
-
-# Analyze which heads focus on sentiment words
-head_analysis = analyze_attention_heads(
-    model=model,
-    tokenizer=tokenizer,
-    samples=test_data['review'].tolist()[:100],
-    save_path=RESULTS_DIR / 'interpretability' / 'attention_head_analysis.json'
+    save_path='results/interpretability/attention/example_positive.png'
 )
 ```
 
-**LIME Explanations (Local Interpretability):**
+**LIME Explanations**:
 
 ```python
 from lime.lime_text import LimeTextExplainer
-from src.interpretability.lime_explainer import create_lime_explainer
 
 # Create LIME explainer
 explainer = LimeTextExplainer(class_names=['negative', 'positive'])
 
 # Define prediction function
 def predict_proba(texts):
-    """Prediction function for LIME."""
-    inputs = tokenizer(
-        texts,
-        padding=True,
-        truncation=True,
-        max_length=512,
-        return_tensors='pt'
-    )
+    inputs = tokenizer(texts, padding=True, truncation=True, max_length=512, return_tensors='pt')
     inputs = {k: v.to(device) for k, v in inputs.items()}
     
     with torch.no_grad():
@@ -1034,103 +1269,39 @@ def predict_proba(texts):
     return probs.cpu().numpy()
 
 # Explain a prediction
-sample_review = test_data.iloc[0]['review']
 explanation = explainer.explain_instance(
     text_instance=sample_review,
     classifier_fn=predict_proba,
     num_features=20,
-    num_samples=5000
+    num_samples=1000  # Reduced to avoid OOM
 )
 
-# Save HTML visualization
-explanation.save_to_file(
-    RESULTS_DIR / 'interpretability' / 'lime_explanations' / 'example_0.html'
-)
-
-# Get important features
-important_features = explanation.as_list()
-print("Most important features:")
-for feature, weight in important_features[:10]:
-    print(f"  {feature}: {weight:.4f}")
+# Save visualization
+explanation.save_to_file('results/interpretability/lime/explanation.html')
 ```
 
-**SHAP Values (Global Interpretability):**
+**SHAP Values**:
 
 ```python
 import shap
-from src.interpretability.shap_explainer import ShapBertExplainer
 
-# Initialize SHAP explainer (this may take time)
-shap_explainer = ShapBertExplainer(model, tokenizer, device=device)
+# Initialize SHAP explainer
+shap_explainer = shap.Explainer(predict_proba, tokenizer)
 
-# Calculate SHAP values for sample
+# Calculate SHAP values
 test_samples = test_data['review'].tolist()[:100]
-shap_values = shap_explainer.compute_shap_values(test_samples)
+shap_values = shap_explainer(test_samples)
 
-# Summary plot (global feature importance)
-shap.summary_plot(
-    shap_values,
-    test_samples,
-    show=False
-)
-plt.savefig(
-    RESULTS_DIR / 'interpretability' / 'shap_values' / 'summary_plot.png',
-    dpi=300,
-    bbox_inches='tight'
-)
-
-# Force plot for individual sample
-shap.force_plot(
-    shap_explainer.expected_value,
-    shap_values[0],
-    test_samples[0],
-    matplotlib=True,
-    show=False
-)
-plt.savefig(
-    RESULTS_DIR / 'interpretability' / 'shap_values' / 'force_plot_0.png',
-    dpi=300,
-    bbox_inches='tight'
-)
-```
-
-**Adversarial Examples Analysis:**
-
-```python
-from src.interpretability.adversarial import (
-    generate_adversarial_examples,
-    analyze_model_robustness
-)
-
-# Generate adversarial examples
-adversarial_results = generate_adversarial_examples(
-    model=model,
-    tokenizer=tokenizer,
-    texts=test_data['review'].tolist()[:100],
-    labels=test_data['sentiment'].tolist()[:100],
-    method='textfooler',  # or 'hotflip', 'deepwordbug'
-    max_perturbations=5,
-    device=device
-)
-
-# Analyze results
-robustness_metrics = analyze_model_robustness(adversarial_results)
-print(f"Attack success rate: {robustness_metrics['success_rate']:.2%}")
-print(f"Avg perturbations needed: {robustness_metrics['avg_perturbations']:.2f}")
-
-# Save adversarial examples for analysis
-adversarial_df = pd.DataFrame(adversarial_results)
-adversarial_df.to_csv(
-    RESULTS_DIR / 'interpretability' / 'adversarial_examples.csv',
-    index=False
-)
+# Summary plot
+shap.summary_plot(shap_values, test_samples, show=False)
+plt.savefig('results/interpretability/shap/summary_plot.png', dpi=300, bbox_inches='tight')
 ```
 
 ---
 
-## 🔧 PyTorch & Transformers Specific Patterns
+## 💻 PyTorch & Transformers Patterns
 
-### 7.1 Device Management
+### Device Management
 
 ```python
 # Automatic device selection
@@ -1148,44 +1319,35 @@ model = model.to(device)
 
 # Move data to device
 inputs = {k: v.to(device) for k, v in batch.items()}
-
-# Multi-GPU support (if available)
-if torch.cuda.device_count() > 1:
-    print(f"Using {torch.cuda.device_count()} GPUs")
-    model = nn.DataParallel(model)
 ```
 
-### 7.2 DataLoader Configuration
+### DataLoader Configuration
 
 ```python
 from torch.utils.data import DataLoader
-from src.data.dataset import ImdbDataset
-
-# Create dataset
-train_dataset = ImdbDataset(train_df, tokenizer, max_length=512)
 
 # Create DataLoader with optimal settings
 train_loader = DataLoader(
     train_dataset,
     batch_size=16,
     shuffle=True,
-    num_workers=4,  # Parallel data loading
-    pin_memory=True,  # Faster CPU->GPU transfer
-    drop_last=True,  # Drop incomplete batch
-    persistent_workers=True  # Keep workers alive between epochs
+    num_workers=4,       # Parallel data loading
+    pin_memory=True,     # Faster CPU->GPU transfer
+    drop_last=True,      # Drop incomplete batch
+    persistent_workers=True  # Keep workers alive
 )
 
-# For validation/test (no shuffle, no drop_last)
+# For validation/test (no shuffle, larger batch)
 val_loader = DataLoader(
     val_dataset,
-    batch_size=32,  # Can use larger batch for inference
+    batch_size=32,
     shuffle=False,
     num_workers=4,
     pin_memory=True
 )
 ```
 
-### 7.3 Tokenizer Usage
+### Tokenizer Usage
 
 ```python
 from transformers import AutoTokenizer
@@ -1200,15 +1362,14 @@ encoded = tokenizer(
     truncation=True,
     max_length=512,
     return_tensors='pt',
-    return_attention_mask=True,
-    return_token_type_ids=True
+    return_attention_mask=True
 )
 
 # Batch encoding (more efficient)
 texts = ["Review 1", "Review 2", "Review 3"]
 encoded = tokenizer(
     texts,
-    padding=True,  # Pad to longest in batch
+    padding=True,
     truncation=True,
     max_length=512,
     return_tensors='pt'
@@ -1222,7 +1383,7 @@ attention_mask = encoded['attention_mask']
 decoded = tokenizer.decode(input_ids[0], skip_special_tokens=True)
 ```
 
-### 7.4 Model Save/Load
+### Model Save/Load
 
 ```python
 from transformers import AutoModelForSequenceClassification
@@ -1235,32 +1396,16 @@ tokenizer.save_pretrained('models/final/bert')
 model = AutoModelForSequenceClassification.from_pretrained('models/final/bert')
 tokenizer = AutoTokenizer.from_pretrained('models/final/bert')
 
-# Save custom PyTorch model (state dict only)
-torch.save(model.state_dict(), 'models/final/lstm.pt')
+# Save custom PyTorch model
+torch.save(model.state_dict(), 'models/final/custom_model.pt')
 
 # Load custom PyTorch model
-model = LSTMClassifier(vocab_size=10000, embed_dim=300, hidden_dim=256)
-model.load_state_dict(torch.load('models/final/lstm.pt', map_location=device))
+model = CustomModel()
+model.load_state_dict(torch.load('models/final/custom_model.pt', map_location=device))
 model.eval()
-
-# Save complete checkpoint
-checkpoint = {
-    'epoch': epoch,
-    'model_state_dict': model.state_dict(),
-    'optimizer_state_dict': optimizer.state_dict(),
-    'loss': loss,
-    'config': config_dict
-}
-torch.save(checkpoint, 'models/checkpoints/checkpoint.pt')
-
-# Load checkpoint
-checkpoint = torch.load('models/checkpoints/checkpoint.pt', map_location=device)
-model.load_state_dict(checkpoint['model_state_dict'])
-optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
-start_epoch = checkpoint['epoch'] + 1
 ```
 
-### 7.5 Mixed Precision Training (AMP)
+### Mixed Precision Training (AMP)
 
 ```python
 from torch.cuda.amp import autocast, GradScaler
@@ -1273,7 +1418,6 @@ model.train()
 for batch in train_loader:
     inputs = {k: v.to(device) for k, v in batch.items()}
     
-    # Zero gradients
     optimizer.zero_grad()
     
     # Forward pass with autocast
@@ -1284,7 +1428,7 @@ for batch in train_loader:
     # Backward pass with scaled gradients
     scaler.scale(loss).backward()
     
-    # Gradient clipping (optional)
+    # Gradient clipping
     scaler.unscale_(optimizer)
     torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
     
@@ -1292,442 +1436,295 @@ for batch in train_loader:
     scaler.step(optimizer)
     scaler.update()
 
-print("Mixed precision training saves ~30-50% GPU memory")
-```
-
----
-
-## 🧪 Testing Guidelines
-
-### 8.1 Test Structure
-
-```python
-# tests/test_data_loader.py
-import pytest
-from pathlib import Path
-import pandas as pd
-from src.data.loader import load_imdb_data, preprocess_review
-
-@pytest.fixture
-def sample_data_path():
-    """Fixture providing sample data path."""
-    return Path('data/raw/labeledTrainData.tsv')
-
-@pytest.fixture
-def sample_review():
-    """Fixture providing a sample review."""
-    return "This movie is <br />excellent! I loved it."
-
-def test_load_imdb_data_shape(sample_data_path):
-    """Test that loaded data has correct shape."""
-    data = load_imdb_data(sample_data_path)
-    
-    assert isinstance(data, pd.DataFrame)
-    assert len(data) == 25000
-    assert list(data.columns) == ['id', 'sentiment', 'review']
-
-def test_load_imdb_data_labels(sample_data_path):
-    """Test that labels are binary."""
-    data = load_imdb_data(sample_data_path)
-    
-    assert data['sentiment'].isin([0, 1]).all()
-    assert data['sentiment'].nunique() == 2
-
-def test_preprocess_review_html_removal(sample_review):
-    """Test HTML tag removal."""
-    cleaned = preprocess_review(sample_review, remove_html=True)
-    
-    assert '<br />' not in cleaned
-    assert 'excellent' in cleaned
-
-@pytest.mark.slow
-def test_full_data_pipeline():
-    """Integration test for full data pipeline."""
-    # This is a slow test, marked to be skipped in quick runs
-    pass
-
-@pytest.mark.gpu
-def test_model_on_gpu():
-    """Test that requires GPU."""
-    import torch
-    if not torch.cuda.is_available():
-        pytest.skip("GPU not available")
-    
-    # GPU-specific test
-    pass
-```
-
-### 8.2 Running Tests
-
-```bash
-# Run all tests
-pytest tests/ -v
-
-# Run quick tests only
-pytest -m "not slow" -v
-
-# Run with coverage
-pytest tests/ --cov=src --cov-report=html --cov-report=term-missing
-
-# Run specific test file
-pytest tests/test_data_loader.py -v
-
-# Run specific test function
-pytest tests/test_data_loader.py::test_load_imdb_data_shape -v
-
-# Run in parallel
-pytest tests/ -n 4
-```
-
-### 8.3 Coverage Goals
-
-- **Data processing modules**: >80% coverage
-- **Model definitions**: >60% coverage
-- **Utility functions**: >90% coverage
-- **Overall project**: >70% coverage
-
----
-
-## ⚠️ Common Pitfalls and Solutions
-
-### 10.1 CUDA Out of Memory
-
-**Problem**: `RuntimeError: CUDA out of memory`
-
-**Solutions**:
-
-```python
-# Solution 1: Reduce batch size
-BATCH_SIZE = 8  # Instead of 16
-
-# Solution 2: Gradient accumulation
-ACCUMULATION_STEPS = 4
-EFFECTIVE_BATCH_SIZE = BATCH_SIZE * ACCUMULATION_STEPS  # Still 32
-
-for i, batch in enumerate(train_loader):
-    outputs = model(**batch)
-    loss = outputs.loss / ACCUMULATION_STEPS
-    loss.backward()
-    
-    if (i + 1) % ACCUMULATION_STEPS == 0:
-        optimizer.step()
-        optimizer.zero_grad()
-
-# Solution 3: Use gradient checkpointing
-from transformers import BertForSequenceClassification
-
-model = BertForSequenceClassification.from_pretrained(
-    'bert-base-uncased',
-    gradient_checkpointing=True  # Trade computation for memory
-)
-
-# Solution 4: Use DistilBERT instead
-model = DistilBertForSequenceClassification.from_pretrained('distilbert-base-uncased')
-
-# Solution 5: Clear cache periodically
-torch.cuda.empty_cache()
-```
-
-### 10.2 Tokenizer Maximum Length
-
-**Problem**: Reviews longer than 512 tokens are truncated
-
-**Solutions**:
-
-```python
-# Solution 1: Analyze length distribution
-from transformers import AutoTokenizer
-tokenizer = AutoTokenizer.from_pretrained('bert-base-uncased')
-
-lengths = [len(tokenizer.encode(text)) for text in train_data['review']]
-print(f"Mean: {np.mean(lengths):.1f}")
-print(f"Median: {np.median(lengths):.1f}")
-print(f"95th percentile: {np.percentile(lengths, 95):.1f}")
-
-# Solution 2: Use dynamic padding (saves memory)
-from transformers import DataCollatorWithPadding
-data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
-
-# Solution 3: Truncate intelligently (keep important parts)
-def smart_truncate(text, tokenizer, max_length=512):
-    """Keep beginning and end, truncate middle."""
-    tokens = tokenizer.tokenize(text)
-    if len(tokens) <= max_length - 2:  # Account for [CLS] and [SEP]
-        return text
-    
-    # Keep first 70% and last 30% of allowed tokens
-    keep_start = int((max_length - 2) * 0.7)
-    keep_end = (max_length - 2) - keep_start
-    
-    truncated_tokens = tokens[:keep_start] + tokens[-keep_end:]
-    return tokenizer.convert_tokens_to_string(truncated_tokens)
-```
-
-### 10.3 Class Imbalance
-
-**Problem**: Imbalanced dataset affects model performance
-
-**Solutions**:
-
-```python
-# Check class distribution
-class_counts = train_data['sentiment'].value_counts()
-print(class_counts)
-
-# Solution 1: Weighted loss
-from torch.nn import CrossEntropyLoss
-
-class_weights = 1.0 / torch.tensor([class_counts[0], class_counts[1]], dtype=torch.float)
-class_weights = class_weights / class_weights.sum()  # Normalize
-class_weights = class_weights.to(device)
-
-criterion = CrossEntropyLoss(weight=class_weights)
-
-# Solution 2: Focal loss (focuses on hard examples)
-class FocalLoss(nn.Module):
-    def __init__(self, alpha=0.25, gamma=2.0):
-        super().__init__()
-        self.alpha = alpha
-        self.gamma = gamma
-    
-    def forward(self, inputs, targets):
-        ce_loss = F.cross_entropy(inputs, targets, reduction='none')
-        pt = torch.exp(-ce_loss)
-        focal_loss = self.alpha * (1 - pt) ** self.gamma * ce_loss
-        return focal_loss.mean()
-
-criterion = FocalLoss(alpha=0.25, gamma=2.0)
-
-# Solution 3: Oversample minority class
-from imblearn.over_sampling import RandomOverSampler
-
-ros = RandomOverSampler(random_state=42)
-X_resampled, y_resampled = ros.fit_resample(
-    train_data[['review']],
-    train_data['sentiment']
-)
-```
-
-### 10.4 Gradient Explosion/Vanishing
-
-**Problem**: Gradients become too large or too small
-
-**Solutions**:
-
-```python
-# Solution 1: Gradient clipping (always use for transformers)
-torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-
-# Solution 2: Use appropriate learning rate
-optimizer = torch.optim.AdamW(
-    model.parameters(),
-    lr=2e-5,  # Small LR for pre-trained models
-    weight_decay=0.01
-)
-
-# Solution 3: Monitor gradients
-for name, param in model.named_parameters():
-    if param.grad is not None:
-        grad_norm = param.grad.norm().item()
-        if grad_norm > 10:
-            logger.warning(f"Large gradient in {name}: {grad_norm:.4f}")
-        elif grad_norm < 1e-7:
-            logger.warning(f"Small gradient in {name}: {grad_norm:.10f}")
-
-# Solution 4: Use gradient accumulation
-# (shown in CUDA OOM section above)
-```
-
----
-
-## 📄 TCC Thesis Integration
-
-### 11.1 Export Results to LaTeX Format
-
-```python
-from src.evaluation.visualization import generate_latex_table
-
-# Create comparison table
-results_df = pd.DataFrame({
-    'Model': ['SVM', 'Random Forest', 'LSTM', 'BiLSTM', 'BERT', 'RoBERTa', 'DistilBERT'],
-    'Accuracy': [0.85, 0.84, 0.89, 0.90, 0.93, 0.94, 0.92],
-    'Precision': [0.84, 0.83, 0.88, 0.89, 0.93, 0.94, 0.91],
-    'Recall': [0.86, 0.85, 0.90, 0.91, 0.93, 0.94, 0.93],
-    'F1-Score': [0.85, 0.84, 0.89, 0.90, 0.93, 0.94, 0.92],
-    'Training Time (min)': [5, 8, 45, 50, 120, 130, 90]
-})
-
-# Generate LaTeX table
-latex_code = results_df.to_latex(
-    index=False,
-    float_format="%.3f",
-    caption="Comparison of model performance on IMDB dataset",
-    label="tab:model_comparison",
-    position="htbp"
-)
-
-# Save to file
-with open('docs/tcc/tables/model_comparison.tex', 'w') as f:
-    f.write(latex_code)
-```
-
-### 11.2 Export High-Resolution Figures
-
-```python
-import matplotlib.pyplot as plt
-
-# Set publication-quality defaults
-plt.rcParams['figure.dpi'] = 300
-plt.rcParams['savefig.dpi'] = 300
-plt.rcParams['font.size'] = 12
-plt.rcParams['font.family'] = 'serif'
-
-# Create figure
-fig, ax = plt.subplots(figsize=(10, 6))
-# ... plotting code ...
-
-# Save as PDF (vector format, best for LaTeX)
-plt.savefig(
-    'docs/tcc/figures/attention_visualization.pdf',
-    format='pdf',
-    dpi=300,
-    bbox_inches='tight',
-    pad_inches=0.1
-)
-
-# Also save as PNG (for preview)
-plt.savefig(
-    'docs/tcc/figures/attention_visualization.png',
-    format='png',
-    dpi=300,
-    bbox_inches='tight'
-)
-```
-
-### 11.3 Reproducibility Statement
-
-```python
-# Include this in every notebook and script
-REPRODUCIBILITY_INFO = """
-Reproducibility Information:
-- Random Seed: 42
-- Python Version: 3.11
-- PyTorch Version: 2.2.0
-- Transformers Version: 4.36.0
-- CUDA Version: 13.1
-- GPU: NVIDIA GeForce RTX 5070 Ti (16GB)
-- Operating System: Linux
-- Date: 2026-01-31
-
-All experiments can be reproduced by:
-1. Setting up the environment: conda env create -f environment.yml
-2. Extracting data: bash scripts/extract_data.sh
-3. Running notebooks in order: 01_*.ipynb to 14_*.ipynb
-"""
-
-# Save to file
-with open('docs/reproducibility.txt', 'w') as f:
-    f.write(REPRODUCIBILITY_INFO)
+# Mixed precision saves ~30-50% GPU memory
 ```
 
 ---
 
 ## 🔄 Project Workflow
 
-**Typical research workflow:**
+### Development Timeline (Completed Jan 31 - Feb 3, 2026)
 
-1. **Data Exploration** (`notebooks/01_data_exploration.ipynb`)
-   - Load and inspect dataset
-   - Analyze class distribution
-   - Visualize text length distribution
-   - Identify data quality issues
+**Phase 1: Environment Setup** (Jan 31, Morning)
+```
+09:00-12:00  GPU compatibility issue encountered and resolved
+             - PyTorch 2.5.1 → 2.10.0+cu130 for RTX 5070 Ti support
+             - Environment rebuilt with Python 3.14.2
+12:00-13:00  Environment verification
+             - GPU operational
+             - All dependencies installed
+```
 
-2. **Data Preprocessing** (`notebooks/02_data_preprocessing.ipynb`)
-   - Clean HTML tags, URLs, special characters
-   - Create train/val/test splits
-   - Save processed data
+**Phase 2: Data Processing** (Jan 31, Afternoon)
+```
+13:00-15:00  Data exploration (Notebook 01)
+             - 50K IMDB reviews analyzed
+             - Length distribution, class balance
+15:00-16:00  Data preprocessing (Notebook 02)
+             - HTML cleaning, tokenization
+             - 80/10/10 stratified split
+             - 25K samples prepared
+```
 
-3. **Baseline Models** (`notebooks/03-04`)
-   - Train traditional ML (SVM, Random Forest)
-   - Train LSTM/BiLSTM
-   - Establish baseline performance
+**Phase 3: Model Training** (Jan 31-Feb 2)
+```
+Jan 31, 16:00-20:30  BERT fine-tuning (Notebook 05)
+                      - 3 epochs, 2 hours training
+                      - Result: 93.04% accuracy ⭐
+                      
+Feb 2, 14:00-16:00   SVM baseline (Notebook 03)
+                      - TF-IDF + Linear SVM
+                      - Result: 87.64% accuracy
+                      
+Feb 2, 16:00-17:00   BiLSTM baseline (Notebook 04)
+                      - 2 layers × 256 hidden
+                      - Result: 85.48% accuracy (anomaly)
+```
 
-4. **Transformer Models** (`notebooks/05-08`)
-   - Fine-tune BERT, RoBERTa, DistilBERT
-   - Experiment with GPT-2 for classification
-   - Compare performance
+**Phase 4: Interpretability Analysis** (Feb 1, Night)
+```
+00:00-01:40  Attention visualization (Notebook 10)
+             - 144 attention heads analyzed
+             - 8 figures generated (1.9 MB)
+             
+01:40-02:01  LIME explanations (Notebook 11)
+             - IPython error fixed
+             - OOM issue solved
+             - 6 files generated (5.0 MB)
+             
+02:01-02:07  SHAP analysis (Notebook 12)
+             - 1000 samples analyzed
+             - 2 figures generated (132 KB)
+```
 
-5. **Model Comparison** (`notebooks/09`)
-   - Evaluate all models on test set
-   - Generate comparison tables and plots
-   - Statistical significance testing
+**Phase 5: Thesis Writing** (Feb 2, Full Day)
+```
+Chapter 1 (Introduction) - 3,200 words
+Chapter 2 (Literature Review) - 6,500 words
+Chapter 3 (Methodology) - 6,800 words
+Chapter 4 (Implementation) - 5,800 words
+Chapter 5 (Results) - 5,500 words
+Chapter 6 (Interpretability) - 12,000 words ⭐
+Chapter 7 (Conclusion) - 2,300 words
 
-6. **Interpretability Analysis** (`notebooks/10-12`) - **PRIMARY FOCUS**
-   - Attention visualization (all layers, all heads)
-   - LIME explanations (local interpretability)
-   - SHAP analysis (global interpretability)
-   - Adversarial robustness testing
+Total: 42,100 words, 7 chapters, 39 figures, 47 references
+```
 
-7. **Error Analysis** (`notebooks/13`)
-   - Analyze misclassified examples
-   - Identify patterns in errors
-   - Case studies of interesting predictions
-
-8. **Final Results** (`notebooks/14`)
-   - Consolidate all findings
-   - Generate publication-ready figures
-   - Export tables for thesis
+**Phase 6: Project Cleanup** (Feb 3)
+```
+- Documentation organized
+- Historical files archived (41 files → archive/)
+- Project structure finalized
+- README and AGENTS.md updated
+```
 
 ---
 
-## 📚 Reference Resources
+### Reproducing Results
 
-### Official Documentation
-- **PyTorch**: https://pytorch.org/docs/stable/index.html
-- **Transformers**: https://huggingface.co/docs/transformers/
-- **Datasets**: https://huggingface.co/docs/datasets/
-- **LIME**: https://github.com/marcotcr/lime
-- **SHAP**: https://shap.readthedocs.io/
-- **Captum**: https://captum.ai/
-- **BertViz**: https://github.com/jessevig/bertviz
+```bash
+# 1. Activate environment
+conda activate sentiment-analysis
+cd /path/to/sentiment-analysis2
 
-### Key Papers
-- **BERT**: Devlin et al. (2019) - "BERT: Pre-training of Deep Bidirectional Transformers"
-- **RoBERTa**: Liu et al. (2019) - "RoBERTa: A Robustly Optimized BERT Pretraining Approach"
-- **DistilBERT**: Sanh et al. (2019) - "DistilBERT, a distilled version of BERT"
-- **LIME**: Ribeiro et al. (2016) - "Why Should I Trust You?"
-- **SHAP**: Lundberg & Lee (2017) - "A Unified Approach to Interpreting Model Predictions"
-- **Attention Analysis**: Clark et al. (2019) - "What Does BERT Look At?"
+# 2. Verify GPU
+python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}')"
 
-### Useful Tutorials
-- Hugging Face Course: https://huggingface.co/course
-- PyTorch Tutorials: https://pytorch.org/tutorials/
-- LIME Tutorial: https://marcotcr.github.io/lime/tutorials/
-- SHAP Tutorial: https://shap-lrjball.readthedocs.io/en/latest/
+# 3. Run notebooks in sequence
+jupyter lab
+
+# Execute in order:
+# 01_data_exploration.ipynb
+# 02_data_preprocessing.ipynb
+# 03_svm_baseline.ipynb
+# 04_lstm_baseline.ipynb
+# 05_bert_finetuning.ipynb
+# 10_attention_visualization.ipynb
+# 11_lime_explanations.ipynb
+# 12_shap_analysis.ipynb
+
+# 4. Verify outputs
+ls models/final/              # Should see svm_model.pkl, lstm_best.pt, bert_best.pt
+ls results/metrics/           # Should see 3 JSON files
+ls results/interpretability/  # Should see attention/, lime/, shap/ directories
+```
+
+---
+
+### Extending Research
+
+**Add New Models** (e.g., RoBERTa):
+
+```bash
+# 1. Review existing work
+cat docs/tcc/THESIS_100_PERCENT_COMPLETE.md
+cat PROJECT_STATUS.md
+
+# 2. Create new notebook
+cp notebooks/05_bert_finetuning.ipynb notebooks/06_roberta_finetuning.ipynb
+
+# 3. Edit model configuration
+# Change: MODEL_NAME = 'roberta-base'
+
+# 4. Run notebook
+jupyter lab notebooks/06_roberta_finetuning.ipynb
+
+# 5. Update documentation
+nano docs/tcc/chapters/chapter5_Experimental_Results.md
+
+# 6. Run tests
+pytest tests/ -v
+```
+
+**Test on New Datasets** (e.g., Yelp):
+
+```bash
+# 1. Add new data processing notebook
+cp notebooks/02_data_preprocessing.ipynb notebooks/02b_yelp_preprocessing.ipynb
+
+# 2. Update data paths and preprocessing logic
+
+# 3. Retrain models on new data
+
+# 4. Compare cross-dataset performance
+```
 
 ---
 
 ## ✅ Quick Checklist for AI Agents
 
-When working on this project, always:
+### Before Starting ANY Task
 
-- [ ] Set random seed (42) at the beginning of every notebook/script
+- [ ] **Activate conda environment**: `conda activate sentiment-analysis`
+- [ ] **Verify environment**: `which python` (check path contains sentiment-analysis)
+- [ ] **Read project status**: `cat PROJECT_STATUS.md`
+- [ ] **Check completion**: Is this already done? Check `docs/tcc/THESIS_100_PERCENT_COMPLETE.md`
+- [ ] **Understand phase**: Maintenance/Extension (NOT initial development)
+
+### When Writing Code
+
+- [ ] Set random seed (42) at the beginning
 - [ ] Use type hints for all function definitions
 - [ ] Write comprehensive docstrings (Google style)
-- [ ] Import modules in the correct order (stdlib → third-party → local)
+- [ ] Import modules in correct order (stdlib → third-party → local)
 - [ ] Use device management for all tensor operations
+- [ ] Document all hyperparameters and configuration
+
+### When Running Experiments
+
+- [ ] Activate conda environment first
+- [ ] Use GPU device management properly
 - [ ] Save checkpoints after each training epoch
 - [ ] Clear notebook outputs before committing
-- [ ] Run code formatters (black, isort) before committing
-- [ ] Write tests for new utility functions
-- [ ] Document all hyperparameters and configuration
-- [ ] Save results to appropriate directories
-- [ ] Focus on interpretability analysis (primary research goal)
-- [ ] Generate high-quality figures for thesis (300 DPI, PDF format)
-- [ ] Log all experiments and results systematically
+- [ ] Run code formatters (black, isort)
+- [ ] Generate high-quality figures (300 DPI, PDF + PNG)
+- [ ] Log all experiments systematically
+- [ ] Run tests: `pytest tests/ -v`
+
+### When Extending Research
+
+- [ ] Review existing work in `docs/tcc/` and `archive/`
+- [ ] Create new notebook (don't modify completed ones)
+- [ ] Follow naming convention: `##_description.ipynb`
+- [ ] Document new findings in thesis chapters
+- [ ] Update `PROJECT_STATUS.md` with new results
+- [ ] Run full test suite before committing
+
+### When Documenting
+
+- [ ] Update relevant thesis chapter in `docs/tcc/chapters/`
+- [ ] Add figures to `results/` with proper naming
+- [ ] Update comparison tables if needed
+- [ ] Cite references properly
+- [ ] Check for terminology consistency
+- [ ] Verify all numbers match across documents
+
+### Common Pitfalls to Avoid
+
+- ❌ **DON'T** forget to activate conda environment (`sentiment-analysis`)
+- ❌ **DON'T** modify completed notebooks without backup
+- ❌ **DON'T** generate >1000 LIME samples (causes GPU OOM)
+- ❌ **DON'T** use `show_in_notebook()` with LIME (IPython error)
+- ❌ **DON'T** assume thesis needs to be rewritten (it's 100% complete!)
+- ❌ **DON'T** delete files in `archive/` (historical record)
+- ❌ **DON'T** use PyTorch < 2.10.0 (RTX 5070 Ti incompatibility)
+
+### Thesis Submission Checklist
+
+- [ ] Proofread all 7 chapters (5-6 hours estimated)
+- [ ] Check hyperparameter consistency (Ch3 ↔ Ch4)
+- [ ] Unify terminology throughout
+- [ ] Verify all citations and references
+- [ ] Cross-check all numbers (metrics, figures, tables)
+- [ ] Generate PDF with Pandoc: `pandoc docs/tcc/chapters/*.md -o thesis.pdf`
+- [ ] Verify formula rendering in PDF
+- [ ] Check all figure references
+- [ ] Prepare submission package (PDF + code + results)
+- [ ] Write cover letter (Portuguese)
 
 ---
 
-**Last Updated**: 2026-01-31  
-**Project Version**: 0.1.0  
-**Maintained by**: TCC Research Team
+## 📞 Quick Reference
+
+### Key File Locations
+
+```
+Most Comprehensive:     docs/tcc/THESIS_100_PERCENT_COMPLETE.md
+Current Status:         PROJECT_STATUS.md
+Quick Start:            QUICKSTART.md
+Development History:    archive/
+Models:                 models/final/
+Results:                results/
+Notebooks:              notebooks/
+Thesis Chapters:        docs/tcc/chapters/
+```
+
+### Environment Verification
+
+```bash
+# Check conda environment
+conda activate sentiment-analysis
+which python  # Should show: .../miniconda3/envs/sentiment-analysis/bin/python
+
+# Check versions
+python --version          # 3.14.2
+python -c "import torch; print(torch.__version__)"  # 2.10.0+cu130
+python -c "import torch; print(torch.version.cuda)"  # 13.0
+
+# Check GPU
+nvidia-smi
+python -c "import torch; print(torch.cuda.is_available())"  # True
+python -c "import torch; print(torch.cuda.get_device_name(0))"  # RTX 5070 Ti
+```
+
+### Quick Commands
+
+```bash
+# Activate environment
+conda activate sentiment-analysis
+
+# Start Jupyter
+jupyter lab --port=8888
+
+# Run tests
+pytest tests/ -v
+
+# Format code
+black src/ tests/ --line-length=100
+isort src/ tests/
+
+# Clear notebook outputs
+jupyter nbconvert --clear-output --inplace notebooks/*.ipynb
+```
+
+---
+
+**Last Updated**: February 3, 2026  
+**Project Status**: ✅ Completed, ready for submission  
+**Next Phase**: Proofreading → Advisor review → Defense preparation
+
+**For Questions or Issues**: Refer to `archive/` for historical context and problem-solving records.
+
+---
+
+**End of AGENTS.md**

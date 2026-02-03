@@ -15,12 +15,9 @@ This repository contains the code and experiments for a Master's thesis on IMDB 
 - Source: Kaggle IMDB Dataset (see `data/README.md`)
 
 **Models Implemented**:
-1. **Traditional ML**: SVM, Random Forest (baseline)
-2. **LSTM/BiLSTM**: Recurrent neural network baseline
-3. **BERT**: Bidirectional Encoder Representations from Transformers
-4. **RoBERTa**: Robustly Optimized BERT Pretraining Approach
-5. **DistilBERT**: Lightweight BERT variant
-6. **GPT-2**: Generative model adapted for classification (exploratory)
+1. **Traditional ML**: SVM (TF-IDF baseline) - 87.64% accuracy
+2. **BiLSTM**: Bidirectional LSTM baseline - 85.48% accuracy
+3. **BERT**: Fine-tuned BERT-base-uncased - 93.04% accuracy
 
 **Research Priorities**:
 1. 🔍 **Interpretability** (Primary focus)
@@ -45,6 +42,9 @@ This repository contains the code and experiments for a Master's thesis on IMDB 
    - Memory usage
 
 ## 🛠️ Setup
+
+**环境状态**: ✅ **GPU完全可用** (2026-01-31更新)  
+**配置**: Python 3.14.2 + PyTorch 2.10.0+cu130 + RTX 5070 Ti
 
 ### Prerequisites
 - Conda package manager
@@ -175,23 +175,26 @@ Results and visualizations are saved in `results/`:
 
 ## 📖 Documentation
 
-- **[AGENTS.md](./AGENTS.md)**: Comprehensive guide for AI coding agents working on this project (~300 lines)
+- **[AGENTS.md](./AGENTS.md)**: Comprehensive guide for AI coding agents working on this project
+- **[PROJECT_STATUS.md](./PROJECT_STATUS.md)**: Current project status and completion summary
 - **[data/README.md](./data/README.md)**: Dataset description
-- **[docs/](./docs/)**: TCC thesis documentation and references
+- **[docs/tcc/](./docs/tcc/)**: Thesis chapters and documentation
+- **[archive/](./archive/)**: Development history and archived files
 
 ## 🧪 Reproducibility
 
 All experiments use fixed random seeds for reproducibility:
 - **Random Seed**: 42
-- **Python**: 3.11
-- **PyTorch**: 2.2.0
-- **CUDA**: 13.1
+- **Python**: 3.14.2
+- **PyTorch**: 2.10.0+cu130
+- **CUDA**: 13.0
 - **GPU**: NVIDIA RTX 5070 Ti 16GB
 
 To reproduce results:
 1. Follow setup instructions above
-2. Run notebooks in order (01-14)
-3. All random seeds are set automatically
+2. Activate conda environment: `conda activate sentiment-analysis`
+3. Run notebooks in order (01, 02, 03, 04, 05, 10, 11, 12)
+4. All random seeds are set automatically
 
 ## 🎓 TCC Thesis Notes
 

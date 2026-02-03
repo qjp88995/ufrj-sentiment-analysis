@@ -1,83 +1,217 @@
+# ============================================================================
+# Conda Environment for IMDB Sentiment Analysis TCC Project
+# ============================================================================
+# 
+# Project: Master's Thesis - Interpretability Analysis of Deep Learning Models
+# Status: ✅ 100% Complete (Feb 2-3, 2026)
+# Author: Qin Jiapeng
+# 
+# IMPORTANT NOTES:
+# ================
+# 1. **GPU Requirements**: This project uses NVIDIA RTX 5070 Ti (16GB, sm_120 Blackwell)
+#    - Requires PyTorch 2.10.0+ with CUDA 13.0
+#    - Standard conda PyTorch packages DO NOT support sm_120 architecture
+#    - Must install PyTorch via pip with cu130 index (see instructions below)
+#
+# 2. **Python Version**: Python 3.14.2 is required for compatibility with all dependencies
+#
+# 3. **Installation Method**: 
+#    - Use conda for most packages
+#    - Use pip for PyTorch and packages not available in conda
+#
+# 4. **Reproducibility**: All versions are pinned to exact versions used in the project
+#
+# Last Updated: 2026-02-03
+# ============================================================================
+
 name: sentiment-analysis
+
 channels:
-  - pytorch
-  - nvidia
   - conda-forge
   - defaults
 
 dependencies:
-  # Python
-  - python=3.11
-
-  # PyTorch + CUDA 13.1
-  - pytorch=2.2.0
-  - pytorch-cuda=13.1
-  - torchvision
-  - torchaudio
-
-  # Deep Learning Frameworks
-  - transformers=4.36.0
-  - datasets=2.16.0
-  - tokenizers=0.15.0
-  - accelerate=0.26.0
-  - sentencepiece
-
-  # Traditional ML
-  - scikit-learn=1.4.0
-  - imbalanced-learn
-
-  # Data Processing
-  - pandas=2.2.0
-  - numpy=1.26.0
+  # ============================================================================
+  # Core: Python
+  # ============================================================================
+  - python=3.14.2
+  
+  # ============================================================================
+  # Data Science Stack
+  # ============================================================================
+  - numpy=2.3.5
+  - pandas=3.0.0
   - scipy=1.12.0
-
+  - scikit-learn=1.8.0
+  
+  # ============================================================================
   # Visualization
-  - matplotlib=3.8.0
+  # ============================================================================
+  - matplotlib-base=3.8.0
   - seaborn=0.13.0
-  - plotly=5.18.0
-
-  # Jupyter
+  
+  # ============================================================================
+  # Jupyter Environment
+  # ============================================================================
   - jupyterlab=4.0.10
   - ipykernel
-  - ipywidgets=8.1.0
-  - notebook
-
-  # Code Quality
+  - ipywidgets=8.1.1
+  - notebook=7.0.6
+  
+  # ============================================================================
+  # Code Quality Tools
+  # ============================================================================
   - black=24.1.0
   - flake8=7.0.0
-  - pylint=3.0.0
+  - pylint=3.0.3
   - mypy=1.8.0
-  - isort=5.13.0
-
-  # Testing
-  - pytest=7.4.0
+  - isort=5.13.2
+  
+  # ============================================================================
+  # Testing Framework
+  # ============================================================================
+  - pytest=7.4.4
   - pytest-cov=4.1.0
-  - pytest-xdist
-
+  - pytest-xdist=3.5.0
+  
+  # ============================================================================
   # Utilities
-  - tqdm
-  - pyyaml
-  - python-dotenv
-
-  # Pip packages (not available in conda)
+  # ============================================================================
   - pip
+  - tqdm=4.66.1
+  - pyyaml=6.0.1
+  - python-dotenv=1.0.0
+  
+  # ============================================================================
+  # Pip Packages
+  # ============================================================================
+  # NOTE: Many packages installed via pip for exact version control
+  #       and better compatibility (especially PyTorch)
+  # ============================================================================
   - pip:
-      # Interpretability libraries (PRIMARY FOCUS)
-      - lime>=0.2.0
-      - shap>=0.44.0
-      - captum>=0.6.0
-      - bertviz>=1.4.0
+      # ------------------------------------------------------------------------
+      # PyTorch Stack (CUDA 13.0 for RTX 5070 Ti sm_120)
+      # ------------------------------------------------------------------------
+      # CRITICAL: Must install from cu130 index for RTX 5070 Ti support
+      # Installation command:
+      #   pip3 install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 \
+      #     --index-url https://download.pytorch.org/whl/cu130
+      # ------------------------------------------------------------------------
+      - torch==2.10.0
+      - torchvision==0.25.0
+      - torchaudio==2.10.0
       
-      # Text processing
-      - nltk>=3.8
-      - spacy>=3.7.0
-      - textblob
+      # ------------------------------------------------------------------------
+      # Transformers Ecosystem
+      # ------------------------------------------------------------------------
+      - transformers==4.57.6
+      - datasets==2.16.0
+      - tokenizers==0.15.0
+      - accelerate==0.26.0
+      - sentencepiece==0.1.99
       
-      # Additional utilities
-      - wandb
-      - tensorboard
-      - nbstripout
-      - nbqa
+      # ------------------------------------------------------------------------
+      # Traditional Machine Learning
+      # ------------------------------------------------------------------------
+      - imbalanced-learn==0.12.0
       
-      # For adversarial examples
-      - textattack>=0.3.8
+      # ------------------------------------------------------------------------
+      # Interpretability Libraries (PRIMARY RESEARCH FOCUS)
+      # ------------------------------------------------------------------------
+      - lime==0.2.0.1          # Local Interpretable Model-agnostic Explanations
+      - shap==0.50.0           # SHapley Additive exPlanations
+      - captum==0.6.0          # PyTorch model interpretability
+      - bertviz==1.4.0         # BERT attention visualization
+      - textattack==0.3.8      # Adversarial examples for NLP
+      
+      # ------------------------------------------------------------------------
+      # Text Processing
+      # ------------------------------------------------------------------------
+      - nltk==3.8.1
+      - spacy==3.7.2
+      - textblob==0.17.1
+      
+      # ------------------------------------------------------------------------
+      # Additional Visualization
+      # ------------------------------------------------------------------------
+      - plotly==5.18.0
+      
+      # ------------------------------------------------------------------------
+      # Experiment Tracking & Monitoring
+      # ------------------------------------------------------------------------
+      - wandb==0.16.2
+      - tensorboard==2.15.1
+      
+      # ------------------------------------------------------------------------
+      # Development Tools
+      # ------------------------------------------------------------------------
+      - nbstripout==0.7.1      # Strip notebook outputs before git commit
+      - nbqa==1.7.1            # Run code quality tools on notebooks
+
+# ============================================================================
+# Installation Instructions
+# ============================================================================
+#
+# METHOD 1: Create environment from this file (RECOMMENDED)
+# ----------------------------------------------------------
+# 1. Create base environment:
+#    conda env create -f environment.yml
+#    conda activate sentiment-analysis
+#
+# 2. Install PyTorch with CUDA 13.0 support (REQUIRED for RTX 5070 Ti):
+#    pip3 install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 \
+#      --index-url https://download.pytorch.org/whl/cu130
+#
+# 3. Verify GPU setup:
+#    python -c "import torch; print(f'CUDA Available: {torch.cuda.is_available()}')"
+#    python -c "import torch; print(f'GPU: {torch.cuda.get_device_name(0)}')"
+#
+#    Expected output:
+#    CUDA Available: True
+#    GPU: NVIDIA GeForce RTX 5070 Ti
+#
+# METHOD 2: Use requirements.txt (ALTERNATIVE)
+# ---------------------------------------------
+# If you prefer pip-only installation:
+#    pip install -r requirements.txt
+#
+# ============================================================================
+# Verification Commands
+# ============================================================================
+#
+# Check all versions:
+#   conda activate sentiment-analysis
+#   python --version                    # Should show: Python 3.14.2
+#   python -c "import torch; print(torch.__version__)"      # Should show: 2.10.0+cu130
+#   python -c "import torch; print(torch.version.cuda)"     # Should show: 13.0
+#   python -c "import transformers; print(transformers.__version__)"  # Should show: 4.57.6
+#
+# Run tests:
+#   pytest tests/ -v
+#
+# ============================================================================
+# Troubleshooting
+# ============================================================================
+#
+# Problem: "no kernel image is available for execution on the device"
+# Solution: You are using PyTorch < 2.10.0 or without CUDA 13.0 support.
+#           Reinstall PyTorch from cu130 index (see installation instructions above).
+#
+# Problem: CUDA out of memory during LIME analysis
+# Solution: Reduce num_samples in LIME explainer from 5000 to 1000.
+#           See: archive/03_fixes/OOM_FIX_REPORT.md
+#
+# Problem: IPython display error in LIME
+# Solution: Comment out explanation.show_in_notebook() and only use save_to_file().
+#           See: archive/03_fixes/LIME_NOTEBOOK_FIX.md
+#
+# ============================================================================
+# Reference Documentation
+# ============================================================================
+#
+# - Project Status: PROJECT_STATUS.md
+# - Development Guide: AGENTS.md
+# - Setup History: archive/01_setup/
+# - Issue Fixes: archive/03_fixes/
+#
+# ============================================================================
