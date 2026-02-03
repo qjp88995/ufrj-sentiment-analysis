@@ -61,12 +61,12 @@
 **软件环境**：
 
 - **操作系统**: Linux Ubuntu 22.04 LTS
-- **Python版本**: 3.11.7
+- **Python版本**: 3.14.2
 - **深度学习框架**: PyTorch 2.10.0+cu130
 - **CUDA版本**: 13.0
 - **关键依赖库**:
-  - `transformers==4.36.0` (Hugging Face Transformers)
-  - `scikit-learn==1.4.0` (SVM实现)
+  - `transformers==4.57.6` (Hugging Face Transformers)
+  - `scikit-learn==1.8.0` (SVM实现)
   - `numpy==1.26.3`, `pandas==2.1.4`
   - `matplotlib==3.8.2`, `seaborn==0.13.0` (可视化)
 
@@ -172,7 +172,7 @@ $$
 TfidfVectorizer(
     max_features=10000,      # 仅保留Top 10K高频词
     min_df=5,                # 至少出现在5个文档中
-    max_df=0.7,              # 过滤超过70%文档中的高频词
+    max_df=0.8,              # 过滤超过80%文档中的高频词
     ngram_range=(1, 2),      # 使用unigram和bigram
     sublinear_tf=True        # 使用log(TF)平滑词频
 )
@@ -390,7 +390,7 @@ scheduler = ReduceLROnPlateau(
 )
 
 # 训练超参数
-batch_size = 32
+batch_size = 32          # BiLSTM实验批量大小
 num_epochs = 10           # 实际训练6个epoch后早停
 max_length = 256          # 序列最大长度
 ```
@@ -607,11 +607,11 @@ optimizer = AdamW(
 # 学习率调度：线性预热+线性衰减
 scheduler = get_linear_schedule_with_warmup(
     num_warmup_steps=500,  # 前500步预热
-    num_training_steps=1875  # 总步数(20K样本 / 32 batch * 3 epochs)
+    num_training_steps=3750  # 总步数(20K样本 / 16 batch * 3 epochs)
 )
 
 # 训练超参数
-batch_size = 32           # 受GPU内存限制
+batch_size = 16           # 受GPU内存限制（RTX 5070 Ti 16GB）
 num_epochs = 3            # BERT微调通常2-4个epoch足够
 max_length = 512          # 利用BERT的最大容量
 gradient_accumulation = 1  # 无梯度累积
