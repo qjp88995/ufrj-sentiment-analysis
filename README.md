@@ -124,6 +124,24 @@ sentiment-analysis2/
 
 ## 🚀 Quick Start
 
+### Get Model Files
+
+⚠️ **Important**: Large model files (*.pt) are not included in this repository due to GitHub size limits.
+
+**Option 1: Download Pre-trained Models** (Quick Start)
+```bash
+# Download script coming soon
+bash scripts/download_models.sh
+```
+
+**Option 2: Train Models Yourself** (Recommended for Reproducibility)
+```bash
+conda activate sentiment-analysis
+bash scripts/train_all.sh  # ~3 hours total on RTX 5070 Ti
+```
+
+See [models/README.md](./models/README.md) for detailed instructions.
+
 ### Run Jupyter Lab
 ```bash
 jupyter lab --port=8888
