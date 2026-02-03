@@ -606,7 +606,7 @@ optimizer = AdamW(
 
 # 学习率调度：线性预热+线性衰减
 scheduler = get_linear_schedule_with_warmup(
-    num_warmup_steps=500,  # 前500步预热
+    num_warmup_steps=375,  # 前375步预热（总步数的10%）
     num_training_steps=3750  # 总步数(20K样本 / 16 batch * 3 epochs)
 )
 
