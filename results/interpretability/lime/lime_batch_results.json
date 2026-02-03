@@ -1,0 +1,602 @@
+[
+  {
+    "index": 0,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9987389445304871,
+    "pred_prob_pos": 0.0012610615231096745,
+    "top_features": [
+      [
+        "dull",
+        -0.24944385992482743
+      ],
+      [
+        "not",
+        -0.21375961378680863
+      ],
+      [
+        "offended",
+        -0.08150622599126023
+      ],
+      [
+        "and",
+        0.05654610081976585
+      ],
+      [
+        "are",
+        0.048885418476222894
+      ]
+    ],
+    "text_preview": "\"Brief summary: This movie demeans everyone it touches. That means you. First off, let me say I'm no"
+  },
+  {
+    "index": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9971460700035095,
+    "pred_prob_pos": 0.0028539288323372602,
+    "top_features": [
+      [
+        "avoid",
+        -0.010542516824139755
+      ],
+      [
+        "dodgy",
+        -0.007577661620797791
+      ],
+      [
+        "zero",
+        -0.007505276336917151
+      ],
+      [
+        "some",
+        -0.0072041969869892355
+      ],
+      [
+        "cheap",
+        -0.006938122123928836
+      ]
+    ],
+    "text_preview": "\"This is listed as a documentary, it's not, it's filmed sort of like a documentary but that I suspec"
+  },
+  {
+    "index": 2,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9982001781463623,
+    "pred_prob_pos": 0.0017998077673837543,
+    "top_features": [
+      [
+        "hissing",
+        -0.03928320839375008
+      ],
+      [
+        "tanked",
+        -0.03738022663764937
+      ],
+      [
+        "Flambards",
+        -0.03379999414915482
+      ],
+      [
+        "lacking",
+        -0.03271955019840555
+      ],
+      [
+        "deliciously",
+        0.01157709119150855
+      ]
+    ],
+    "text_preview": "\"In theory, 'Director's Commentary' should have worked. The talented Rob Bryden plays Peter DeLane, "
+  },
+  {
+    "index": 3,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.002018685219809413,
+    "pred_prob_pos": 0.9979813694953918,
+    "top_features": [
+      [
+        "appreciate",
+        0.09525010228129197
+      ],
+      [
+        "surreality",
+        0.07979281875693946
+      ],
+      [
+        "sense",
+        0.07654097206409406
+      ],
+      [
+        "love",
+        0.06684176096152415
+      ],
+      [
+        "out",
+        0.06459409601587897
+      ]
+    ],
+    "text_preview": "\"Who made this film? I love this film? Somebody has a wacky sense of humor... This Zany, Surreal sty"
+  },
+  {
+    "index": 4,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9987021684646606,
+    "pred_prob_pos": 0.001297871465794742,
+    "top_features": [
+      [
+        "nothing",
+        -0.011589707620573205
+      ],
+      [
+        "nudity",
+        -0.011585173837345898
+      ],
+      [
+        "zombies",
+        -0.011198026404797388
+      ],
+      [
+        "dumbest",
+        -0.010294281934990206
+      ],
+      [
+        "Leave",
+        -0.008160043103576084
+      ]
+    ],
+    "text_preview": "\"What the hell is this? Its one of the dumbest movies I've seen. I don't understand why people on th"
+  },
+  {
+    "index": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9979277849197388,
+    "pred_prob_pos": 0.0020721969194710255,
+    "top_features": [
+      [
+        "failure",
+        -0.039940753741217694
+      ],
+      [
+        "clunky",
+        -0.03706663146951359
+      ],
+      [
+        "Poor",
+        -0.02952573424681567
+      ],
+      [
+        "than",
+        -0.028977356301136615
+      ],
+      [
+        "is",
+        0.028237408915277082
+      ]
+    ],
+    "text_preview": "\"Hubert Selby Jr. gave us the book \\\"Requiem For A Dream\\\" and co-wrote the screenplay to Aronofsky'"
+  },
+  {
+    "index": 6,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0016910303384065628,
+    "pred_prob_pos": 0.9983090162277222,
+    "top_features": [
+      [
+        "Great",
+        0.06948557482227163
+      ],
+      [
+        "touching",
+        0.0504496441684707
+      ],
+      [
+        "excellent",
+        0.04169862187297529
+      ],
+      [
+        "moving",
+        0.03666331643589036
+      ],
+      [
+        "Very",
+        0.03527639637278135
+      ]
+    ],
+    "text_preview": "\"My children just happened to stop at this movie the other night and as things started to play out i"
+  },
+  {
+    "index": 7,
+    "true_label": 1,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9950851798057556,
+    "pred_prob_pos": 0.004914766643196344,
+    "top_features": [
+      [
+        "predictable",
+        -0.38627689809012805
+      ],
+      [
+        "spoiled",
+        -0.2617466974231129
+      ],
+      [
+        "acting",
+        -0.12278280139022976
+      ],
+      [
+        "moving",
+        0.08778548960132536
+      ],
+      [
+        "story",
+        -0.07868305246848556
+      ]
+    ],
+    "text_preview": "\"Above-average film and acting partly spoiled by its completely predictable story line. Even the mus"
+  },
+  {
+    "index": 8,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0018658149056136608,
+    "pred_prob_pos": 0.998134195804596,
+    "top_features": [
+      [
+        "very",
+        0.015027982780167917
+      ],
+      [
+        "great",
+        0.014348173472152682
+      ],
+      [
+        "of",
+        0.014143854819458308
+      ],
+      [
+        "a",
+        0.01398626053246704
+      ],
+      [
+        "This",
+        0.010392771189825852
+      ]
+    ],
+    "text_preview": "\"This is a very funny Ealing comedy about a community in central London who, through an unusual set "
+  },
+  {
+    "index": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.001639235415495932,
+    "pred_prob_pos": 0.998360812664032,
+    "top_features": [
+      [
+        "storytelling",
+        0.013672558825033444
+      ],
+      [
+        "amaze",
+        0.01354065000817911
+      ],
+      [
+        "engrossing",
+        0.012294998353771128
+      ],
+      [
+        "describe",
+        0.012086490770769237
+      ],
+      [
+        "in",
+        0.012000138434376913
+      ]
+    ],
+    "text_preview": "\"Hayao Miyazaki has no equal when it comes to using hand-drawn animation as a form of storytelling, "
+  },
+  {
+    "index": 10,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.001955473329871893,
+    "pred_prob_pos": 0.998044490814209,
+    "top_features": [
+      [
+        "believable",
+        0.07086202724471032
+      ],
+      [
+        "emotional",
+        0.04139812289776531
+      ],
+      [
+        "this",
+        0.039287963358255934
+      ],
+      [
+        "melting",
+        0.03785783156249751
+      ],
+      [
+        "depiction",
+        0.03360100580086301
+      ]
+    ],
+    "text_preview": "\"I happened to catch this movie on cable one afternoon. I have to admit that I've never been a big b"
+  },
+  {
+    "index": 11,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9986292123794556,
+    "pred_prob_pos": 0.0013707625912502408,
+    "top_features": [
+      [
+        "bad",
+        -0.18796536852442217
+      ],
+      [
+        "worst",
+        -0.1596980360438563
+      ],
+      [
+        "boats",
+        -0.05337685873301407
+      ],
+      [
+        "incompetent",
+        -0.0479031795728272
+      ],
+      [
+        "movie",
+        -0.04706287891685839
+      ]
+    ],
+    "text_preview": "\"Joe Don Baker is an alright to good actor in small roles here and there...he was alright in Goldene"
+  },
+  {
+    "index": 12,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0017626489279791713,
+    "pred_prob_pos": 0.9982373714447021,
+    "top_features": [
+      [
+        "disappointed",
+        -0.03615559015939792
+      ],
+      [
+        "great",
+        0.03278971725328065
+      ],
+      [
+        "enjoy",
+        0.028831520328550124
+      ],
+      [
+        "8",
+        0.0281271374764585
+      ],
+      [
+        "good",
+        0.027540332323933752
+      ]
+    ],
+    "text_preview": "\"What a good film! Made Men is a great action movie with lots of twists and turns. James Belushi is "
+  },
+  {
+    "index": 13,
+    "true_label": 0,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0024397168308496475,
+    "pred_prob_pos": 0.9975602626800537,
+    "top_features": [
+      [
+        "entertaining",
+        0.12159490028355749
+      ],
+      [
+        "good",
+        0.1203900156315386
+      ],
+      [
+        "quite",
+        0.08331107088054274
+      ],
+      [
+        "and",
+        0.08293468031101912
+      ],
+      [
+        "the",
+        0.07335581091475649
+      ]
+    ],
+    "text_preview": "\"Despite its stereotypes, virtually 'no-name' cast and an obviously low budget I thought this film w"
+  },
+  {
+    "index": 14,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.997780978679657,
+    "pred_prob_pos": 0.002219018992036581,
+    "top_features": [
+      [
+        "worse",
+        -0.5456267323641586
+      ],
+      [
+        "EXCELLENT",
+        0.14618500115600888
+      ],
+      [
+        "lumbering",
+        -0.1264420382354056
+      ],
+      [
+        "music",
+        -0.11033540873290157
+      ],
+      [
+        "different",
+        0.09935821312256099
+      ]
+    ],
+    "text_preview": "\"this could be one of the worse movies i've ever seen. i don't see how could this ever be described "
+  },
+  {
+    "index": 15,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.6513404250144958,
+    "pred_prob_pos": 0.34865957498550415,
+    "top_features": [
+      [
+        "most",
+        0.2238958666796166
+      ],
+      [
+        "convincingly",
+        0.22300147383358243
+      ],
+      [
+        "evil",
+        -0.18632881471928361
+      ],
+      [
+        "the",
+        0.1504182877013285
+      ],
+      [
+        "may",
+        -0.13495504800254085
+      ]
+    ],
+    "text_preview": "\"Is Miike like Chabrol, alternating art with dreck, sometimes confusing the two? Does he match the f"
+  },
+  {
+    "index": 16,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9984230995178223,
+    "pred_prob_pos": 0.001576865091919899,
+    "top_features": [
+      [
+        "starts",
+        -0.34469219853896005
+      ],
+      [
+        "forget",
+        -0.25099973467278175
+      ],
+      [
+        "preachy",
+        -0.15232981105112028
+      ],
+      [
+        "beautifully",
+        0.152097022444779
+      ],
+      [
+        "great",
+        0.14091202045620888
+      ]
+    ],
+    "text_preview": "\"This anime series starts out great: Interesting story, exciting events, interesting characters, bea"
+  },
+  {
+    "index": 17,
+    "true_label": 0,
+    "pred_label": 0,
+    "pred_prob_neg": 0.9988104104995728,
+    "pred_prob_pos": 0.0011896255891770124,
+    "top_features": [
+      [
+        "no",
+        -0.037858187975698565
+      ],
+      [
+        "story",
+        0.029522833701042105
+      ],
+      [
+        "great",
+        0.028302689175027103
+      ],
+      [
+        "script",
+        -0.025178239161699645
+      ],
+      [
+        "boring",
+        -0.02045958110665329
+      ]
+    ],
+    "text_preview": "\"As usual, I am making a mad dash to see the movies I haven't watched yet in anticipation of the Osc"
+  },
+  {
+    "index": 18,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0016303453594446182,
+    "pred_prob_pos": 0.9983696341514587,
+    "top_features": [
+      [
+        "awful",
+        -0.05007619175800986
+      ],
+      [
+        "heartwarming",
+        0.04624602554057005
+      ],
+      [
+        "outstanding",
+        0.03800838816932034
+      ],
+      [
+        "excellent",
+        0.03692141611213556
+      ],
+      [
+        "see",
+        0.036619242407711715
+      ]
+    ],
+    "text_preview": "\"The arrival of an world famous conductor sets of unexpected events and feelings in the small villag"
+  },
+  {
+    "index": 19,
+    "true_label": 1,
+    "pred_label": 1,
+    "pred_prob_neg": 0.0016127548879012465,
+    "pred_prob_pos": 0.9983872175216675,
+    "top_features": [
+      [
+        "masterpiece",
+        0.09486108265396519
+      ],
+      [
+        "suspenseful",
+        0.08945255937537519
+      ],
+      [
+        "Highly",
+        0.06223377000560863
+      ],
+      [
+        "great",
+        0.0517794628551388
+      ],
+      [
+        "off",
+        -0.042769350517110935
+      ]
+    ],
+    "text_preview": "\"\\\"Toi le Venin\\\" is Robert Hossein's masterpiece,and one of the great thrillers of the fifties.Base"
+  }
+]

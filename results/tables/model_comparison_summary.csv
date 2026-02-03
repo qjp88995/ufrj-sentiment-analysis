@@ -1,0 +1,7 @@
+Metric,Value
+Best Model,BERT
+Worst Model,LSTM
+Average Accuracy,0.8872
+Std Accuracy,0.0389
+Best F1,0.9308 (BERT)
+Worst F1,0.8580 (LSTM)
