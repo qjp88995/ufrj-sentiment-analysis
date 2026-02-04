@@ -165,18 +165,21 @@ sentiment-analysis2/
 │       └── logger.py             # 日志记录
 │
 ├── scripts/                       # 实验脚本
-│   ├── train_svm.py              # SVM训练脚本
-│   ├── train_lstm.py             # BiLSTM训练脚本
-│   ├── train_bert.py             # BERT训练脚本
-│   └── model_comparison.py       # 模型对比分析
+│   ├── extract_data.sh           # 数据提取脚本
+│   ├── train_lstm.py             # BiLSTM训练脚本（备用）
+│   ├── model_comparison.py       # 模型对比分析
+│   ├── evaluate_all.sh           # 批量评估脚本
+│   └── verify_gpu.sh             # GPU验证脚本
 │
 ├── notebooks/                     # Jupyter笔记本
 │   ├── 01_data_exploration.ipynb # 数据探索
 │   ├── 02_data_preprocessing.ipynb # 数据预处理
 │   ├── 03_svm_baseline.ipynb     # SVM基线
-│   ├── 04_lstm_training.ipynb    # BiLSTM训练
+│   ├── 04_lstm_baseline.ipynb    # BiLSTM训练
 │   ├── 05_bert_finetuning.ipynb  # BERT微调
-│   └── 06_interpretability.ipynb # 可解释性分析
+│   ├── 10_attention_visualization.ipynb  # 注意力可视化
+│   ├── 11_lime_explanations.ipynb        # LIME解释
+│   └── 12_shap_analysis.ipynb            # SHAP分析
 │
 ├── models/                        # 模型存储
 │   ├── checkpoints/              # 训练检查点
@@ -449,7 +452,7 @@ test.to_csv('data/processed/test.csv', index=False, encoding='utf-8')
 
 使用`scikit-learn`的`TfidfVectorizer`提取文本特征。TF-IDF (Term Frequency-Inverse Document Frequency) 是经典的文本特征提取方法 [Salton & Buckley, 1988]，通过词频和逆文档频率的乘积来衡量词的重要性。
 
-**TF-IDF配置**（`scripts/train_svm.py`）：
+**TF-IDF配置**（实现见 `notebooks/03_svm_baseline.ipynb`）：
 
 ```python
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -580,7 +583,7 @@ BiLSTM (Bidirectional Long Short-Term Memory) 是 LSTM [Hochreiter & Schmidhuber
 
 从训练集构建词到索引的映射字典。
 
-**词表构建函数**（`scripts/train_lstm.py`）：
+**词表构建函数**（实现见 `notebooks/04_lstm_baseline.ipynb`）：
 
 ```python
 from collections import Counter
@@ -886,7 +889,7 @@ BERT (Bidirectional Encoder Representations from Transformers) 是 Devlin 等人
 
 使用`transformers`库加载预训练BERT模型。
 
-**模型加载**（`scripts/train_bert.py`）：
+**模型加载**（实现见 `notebooks/05_bert_finetuning.ipynb`）：
 
 ```python
 from transformers import (
@@ -1150,7 +1153,7 @@ plt.savefig('results/shap_force_plot_0.png', dpi=300, bbox_inches='tight')
 3. **模块化代码设计**：
    - 数据处理（src/data）、模型定义（src/models）、训练逻辑（src/training）解耦
    - 可复用工具函数（seed管理、GPU管理、日志记录）
-   - 独立脚本支持一键训练（scripts/train_*.py）
+   - Jupyter notebooks实现完整实验流程（notebooks/03-05, 10-12）
 
 4. **高效计算优化**：
    - 混合精度训练（FP16）：节省31%显存，速度提升75%
@@ -1225,26 +1228,30 @@ License: MIT License
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/[username]/sentiment-analysis2
-cd sentiment-analysis2
+git clone https://github.com/qjp88995/ufrj-sentiment-analysis
+cd ufrj-sentiment-analysis
 
 # 2. 创建Conda环境
 conda env create -f environment.yml
 conda activate sentiment-analysis
 
 # 3. 下载IMDB数据集并提取
+# 数据下载地址: https://www.kaggle.com/competitions/word2vec-nlp-tutorial
+# 从 kaggle 下载数据，解压后，将 zip 文件放入 data 目录
 bash scripts/extract_data.sh
 
 # 4. 训练三个模型
-python scripts/train_svm.py      # 27秒（CPU）
-python scripts/train_lstm.py     # 45分钟（GPU）
-python scripts/train_bert.py     # 2小时（GPU）
+jupyter notebook notebooks/03_svm_baseline.ipynb       # SVM: ~5分钟（CPU）
+jupyter notebook notebooks/04_lstm_baseline.ipynb      # BiLSTM: ~45分钟（GPU）
+jupyter notebook notebooks/05_bert_finetuning.ipynb    # BERT: ~2小时（GPU）
 
 # 5. 评估模型
 python scripts/model_comparison.py
 
-# 6. 运行可解释性分析
-jupyter notebook notebooks/06_interpretability.ipynb
+# 6. 运行可解释性分析（第6章核心内容）
+jupyter notebook notebooks/10_attention_visualization.ipynb  # 注意力机制可视化
+jupyter notebook notebooks/11_lime_explanations.ipynb        # LIME局部解释
+jupyter notebook notebooks/12_shap_analysis.ipynb            # SHAP全局解释
 ```
 
 ---
