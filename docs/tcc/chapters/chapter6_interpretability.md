@@ -326,7 +326,7 @@ LIME的一个重要应用是**分析模型的错误预测**，揭示其决策脆
 > "Above-average film and acting partly spoiled by its completely predictable story line. Despite this flaw, the performances were solid."
 
 **真实标签**：Positive (整体正面，虽有小缺点)  
-**模型预测**：Negative (99.51%) ❌
+**模型预测**：Negative (99.51%) **[错误]**
 
 LIME解释(Top特征)：
 - `predictable` : -0.397 (极强负面)
@@ -352,7 +352,7 @@ LIME解释(Top特征)：
 > "Despite its stereotypes and predictable plot, I thought this film was quite entertaining and good. The humor worked surprisingly well."
 
 **真实标签**：Negative (数据集标注，可能有争议)  
-**模型预测**：Positive (99.76%) ❌
+**模型预测**：Positive (99.76%) **[错误]**
 
 LIME解释(Top特征)：
 - `entertaining` : +0.122 (正面评价)
@@ -539,7 +539,7 @@ def get_word_importance_simple(text, model, tokenizer, device):
 
 **意外发现与深入分析**：
 
-1. **功能词"as"的极高权重** (⚠️ 最显著发现)：
+1. **功能词"as"的极高权重** **（最显著发现）**：
 
    "as"作为介词/连词获得了+0.451的惊人权重，远超所有内容词。可能的解释：
    - **固定搭配模式**：BERT学习到"as good as"、"as entertaining as"、"as brilliant as"等正面比较结构

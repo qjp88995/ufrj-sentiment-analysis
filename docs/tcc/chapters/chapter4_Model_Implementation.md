@@ -50,9 +50,9 @@ Driver Version: 591.86
 
 **性能优势**：
 
-- ✅ **RTX 5070 Ti**：最新Ada Lovelace架构，支持第四代Tensor Cores
-- ✅ **CUDA 13.0**：支持PyTorch 2.10的最新优化（Flash Attention 2、Torch Compile）
-- ✅ **16GB显存**：足够训练BERT-base (110M参数) + batch_size=16
+- **RTX 5070 Ti**：最新Ada Lovelace架构，支持第四代Tensor Cores
+- **CUDA 13.0**：支持PyTorch 2.10的最新优化（Flash Attention 2、Torch Compile）
+- **16GB显存**：足够训练BERT-base (110M参数) + batch_size=16
 
 ### 4.1.2 软件栈与依赖管理 (Software Stack and Dependency Management)
 
@@ -202,11 +202,11 @@ sentiment-analysis2/
 
 **设计优势**：
 
-- ✅ **数据/代码分离**：data/ 和 src/ 解耦，便于数据版本管理
-- ✅ **模块化代码**：src/ 按功能分包（data、models、training、evaluation、interpretability）
-- ✅ **可复现脚本**：scripts/ 包含完整训练流程，可一键复现
-- ✅ **交互式探索**：notebooks/ 用于数据探索和结果分析
-- ✅ **结果归档**：results/ 统一存储所有实验输出
+- **数据/代码分离**：data/ 和 src/ 解耦，便于数据版本管理
+- **模块化代码**：src/ 按功能分包（data、models、training、evaluation、interpretability）
+- **可复现脚本**：scripts/ 包含完整训练流程，可一键复现
+- **交互式探索**：notebooks/ 用于数据探索和结果分析
+- **结果归档**：results/ 统一存储所有实验输出
 
 ---
 
@@ -341,9 +341,9 @@ clean_bert = clean_text(raw, lowercase=False, remove_special=False)
 
 | 模型 | lowercase | remove_special | 原因 |
 |------|-----------|----------------|------|
-| **SVM** | ✅ Yes | ❌ No | TF-IDF对大小写敏感，保留标点增强特征 |
-| **BiLSTM** | ✅ Yes | ❌ No | 词嵌入训练需要一致性，标点提供句法信息 |
-| **BERT** | ❌ No | ❌ No | BERT tokenizer内置大小写处理（uncased版本），过度清洗损失信息 |
+| **SVM** | 是 | 否 | TF-IDF对大小写敏感，保留标点增强特征 |
+| **BiLSTM** | 是 | 否 | 词嵌入训练需要一致性，标点提供句法信息 |
+| **BERT** | 否 | 否 | BERT tokenizer内置大小写处理（uncased版本），过度清洗损失信息 |
 
 ### 4.2.3 数据集划分 (Train/Validation/Test Split)
 

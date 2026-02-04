@@ -80,7 +80,7 @@ The contribution of this research lies in providing a multi-dimensional interpre
    - 5.5 模型综合对比分析
    - 5.6 本章小结
 
-6. **[第6章 模型可解释性分析 (Model Interpretability Analysis)](chapters/chapter6_interpretability.md)** ⭐
+6. **[第6章 模型可解释性分析 (Model Interpretability Analysis)](chapters/chapter6_interpretability.md)** **（核心章节）**
    - 6.1 注意力机制可视化
    - 6.2 LIME局部可解释性分析
    - 6.3 SHAP全局可解释性分析
@@ -173,7 +173,7 @@ Special thanks to my advisor Professor Vitor Batista for his guidance and suppor
 
 **文档版本**: 1.0  
 **最后更新**: 2026-02-03  
-**状态**: 已完成 (Completed) ✅
+**状态**: 已完成 (Completed)
 
 ---
 
