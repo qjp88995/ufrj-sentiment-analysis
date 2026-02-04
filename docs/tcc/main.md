@@ -41,35 +41,44 @@ The contribution of this research lies in providing a multi-dimensional interpre
 
 ## 目录 (Table of Contents)
 
-1. [第1章 引言 (Introduction)](chapters/chapter1_introduction.md)
+1. [第1章 引言 (Introduction)](chapters/chapter1_Introduction.md)
    - 1.1 研究背景与动机
-   - 1.2 研究问题与目标
-   - 1.3 主要贡献
+   - 1.2 问题陈述
+   - 1.3 研究目标与贡献
    - 1.4 论文组织结构
+   - 1.5 本章小结
 
-2. [第2章 文献综述 (Literature Review)](chapters/chapter2_literature.md)
-   - 2.1 情感分析研究现状
-   - 2.2 深度学习在情感分析中的应用
-   - 2.3 模型可解释性方法
-   - 2.4 相关工作总结
+2. [第2章 文献综述 (Literature Review)](chapters/chapter2_Literature_Review.md)
+   - 2.1 情感分析方法演进
+   - 2.2 深度学习在NLP中的应用
+   - 2.3 预训练模型革命
+   - 2.4 模型可解释性研究
+   - 2.5 本章小结
 
-3. [第3章 数据集与方法 (Dataset and Methodology)](chapters/chapter3_methodology.md)
-   - 3.1 IMDB数据集描述
-   - 3.2 数据预处理
-   - 3.3 实验设计
-   - 3.4 评估指标
+3. [第3章 数据集与方法论 (Dataset and Methodology)](chapters/chapter3_Dataset_and_Methodology.md)
+   - 3.1 IMDB数据集
+   - 3.2 传统机器学习方法：支持向量机
+   - 3.3 深度学习方法：双向长短期记忆网络
+   - 3.4 预训练语言模型：BERT
+   - 3.5 评估指标体系
+   - 3.6 本章小结
 
-4. [第4章 模型实现 (Model Implementation)](chapters/chapter4_implementation.md)
-   - 4.1 BERT模型架构
-   - 4.2 模型训练策略
-   - 4.3 超参数设置
-   - 4.4 实验环境
+4. [第4章 模型实现 (Model Implementation)](chapters/chapter4_Model_Implementation.md)
+   - 4.1 实验环境配置
+   - 4.2 数据预处理流程
+   - 4.3 SVM实现细节
+   - 4.4 BiLSTM实现细节
+   - 4.5 BERT实现细节
+   - 4.6 可解释性工具集成
+   - 4.7 本章小结
 
-5. [第5章 实验结果 (Experimental Results)](chapters/chapter5_results.md)
-   - 5.1 模型性能评估
-   - 5.2 与基线模型对比
-   - 5.3 消融实验
-   - 5.4 错误分析
+5. [第5章 实验结果 (Experimental Results)](chapters/chapter5_Experimental_Results.md)
+   - 5.1 实验设置
+   - 5.2 传统机器学习基线
+   - 5.3 深度学习基线
+   - 5.4 BERT模型表现
+   - 5.5 模型综合对比分析
+   - 5.6 本章小结
 
 6. **[第6章 模型可解释性分析 (Model Interpretability Analysis)](chapters/chapter6_interpretability.md)** ⭐
    - 6.1 注意力机制可视化
@@ -77,11 +86,12 @@ The contribution of this research lies in providing a multi-dimensional interpre
    - 6.3 SHAP全局可解释性分析
    - 6.4 综合讨论与发现
 
-7. [第7章 结论与展望 (Conclusion and Future Work)](chapters/chapter7_conclusion.md)
+7. [第7章 结论与展望 (Conclusion and Future Work)](chapters/chapter7_Conclusion_and_Future_Work.md)
    - 7.1 研究总结
-   - 7.2 主要发现
-   - 7.3 研究局限
-   - 7.4 未来工作方向
+   - 7.2 主要贡献
+   - 7.3 局限性讨论
+   - 7.4 未来研究方向
+   - 7.5 结语
 
 ---
 
@@ -96,8 +106,6 @@ The contribution of this research lies in providing a multi-dimensional interpre
 - 图6.4: 正负情感注意力模式对比
 - 图6.5: 正面评论注意力热力图
 - 图6.6: 最高注意力词汇分布
-- 图6.7: 所有注意力头可视化
-- 图6.8: 最后层注意力热力图
 - 图6.9: LIME特征重要性聚合
 - 图6.10: SHAP词级重要性示例
 
@@ -108,9 +116,9 @@ The contribution of this research lies in providing a multi-dimensional interpre
 详见各章节内容。主要表格包括：
 
 **第6章表格** (Chapter 6 Tables):
-- 表6.1: LIME发现的Top正负面词汇
-- 表6.2: 三种可解释性方法对比
-- 表6.3: 注意力权重统计
+- 表6.2: LIME发现的Top正负面词汇
+- 表6.3: SHAP全局Top特征
+- 表6.4: 三种可解释性方法的系统对比
 
 ---
 
@@ -138,7 +146,7 @@ The contribution of this research lies in providing a multi-dimensional interpre
 - 随机种子：42（保证可重现性）
 
 ### 附录B: 代码仓库
-- GitHub: [sentiment-analysis2](https://github.com/your-repo/sentiment-analysis2)
+- GitHub: [ufrj-sentiment-analysis](https://github.com/qjp88995/ufrj-sentiment-analysis)
 - 包含完整的实验代码、数据处理脚本和可视化工具
 
 ### 附录C: 数据统计
@@ -151,7 +159,9 @@ The contribution of this research lies in providing a multi-dimensional interpre
 
 ## 致谢 (Acknowledgments)
 
-（待完成）
+感谢我的导师 Professor Vitor Batista 在研究过程中的悉心指导和支持。感谢里约热内卢联邦大学计算机科学系提供的学术资源和研究环境。感谢家人和朋友在攻读硕士学位期间的理解和鼓励。
+
+Special thanks to my advisor Professor Vitor Batista for his guidance and support throughout this research. Thanks to the Department of Computer Science at UFRJ for providing academic resources and research environment. Thanks to my family and friends for their understanding and encouragement during my master's studies.
 
 ---
 
@@ -162,8 +172,8 @@ The contribution of this research lies in providing a multi-dimensional interpre
 ---
 
 **文档版本**: 1.0  
-**最后更新**: 2026-02-02  
-**状态**: 撰写中 (In Progress)
+**最后更新**: 2026-02-03  
+**状态**: 已完成 (Completed) ✅
 
 ---
 
