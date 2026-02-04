@@ -533,7 +533,7 @@ Arrieta等人[2020]在综述中指出可解释AI的未来趋势：
 
 ---
 
-**本章参考文献**：
+## 本章参考文献
 
 [Baccianella et al., 2010] Stefano Baccianella, Andrea Esuli, and Fabrizio Sebastiani. SentiWordNet 3.0: An Enhanced Lexical Resource for Sentiment Analysis and Opinion Mining. In LREC, volume 10, pages 2200–2204, 2010.
 

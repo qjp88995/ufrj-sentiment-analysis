@@ -346,7 +346,7 @@
 
 ---
 
-**本章参考文献**：
+## 本章参考文献
 
 [Jain & Wallace, 2019] Sarthak Jain and Byron C Wallace. Attention is not explanation. In NAACL-HLT, pages 3543–3556, 2019.
 

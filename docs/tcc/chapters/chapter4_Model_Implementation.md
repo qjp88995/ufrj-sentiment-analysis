@@ -1251,8 +1251,6 @@ jupyter notebook notebooks/06_interpretability.ipynb
 
 ## 本章参考文献
 
-本章引用的技术文献和工具库：
-
 [Cortes & Vapnik, 1995] Corinna Cortes and Vladimir Vapnik. Support-Vector Networks. Machine Learning, volume 20, number 3, pages 273–297, 1995.
 
 [Devlin et al., 2019] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. In NAACL-HLT, volume 1, pages 4171–4186, 2019.

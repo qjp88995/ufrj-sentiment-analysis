@@ -237,7 +237,7 @@ BERT在情感分类中的内部决策机制是什么？模型如何从文本中�
 
 ---
 
-**本章参考文献**：
+## 本章参考文献
 
 [Arrieta et al., 2020] Alejandro Barredo Arrieta et al. Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. Information Fusion, 58:82–115, 2020.
 

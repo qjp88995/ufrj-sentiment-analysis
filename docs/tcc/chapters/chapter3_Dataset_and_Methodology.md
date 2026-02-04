@@ -836,7 +836,7 @@ $p \ll 0.001$，BERT显著优于SVM。
 
 ---
 
-**本章参考文献**：
+## 本章参考文献
 
 [Bengio et al., 1994] Yoshua Bengio, Patrice Simard, and Paolo Frasconi. Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks, 5(2):157–166, 1994.
 
