@@ -13,16 +13,17 @@ degree:
   type_zh: 硕士学位论文
   type_en: Master's Thesis
   level: Master
-  field_zh: 计算机科学
-  field_en: Computer Science
+  field_zh: 人工智能
+  field_en: Artificial Intelligence
 
 # 机构信息 (Institution Information)
 institution:
   name_zh: 里约热内卢联邦大学
   name_en: Universidade Federal do Rio de Janeiro
   abbreviation: UFRJ
-  department_zh: 计算机科学系
-  department_en: Department of Computer Science
+  department_zh: 人工智能MBA
+  department_en: MBA in Artificial Intelligence
+  program_type: MBA
   city: Rio de Janeiro
   country_zh: 巴西
   country_en: Brazil
@@ -31,7 +32,7 @@ institution:
 advisor:
   name: Vitor Batista
   title: Professor
-  department: Computer Science
+  department: MBA in Artificial Intelligence
 
 # 论文信息 (Thesis Information)
 thesis:

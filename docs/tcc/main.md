@@ -9,7 +9,7 @@
 **作者 (Author)**: 秦嘉鹏 (Qin Jiapeng)  
 **学位 (Degree)**: 硕士学位论文 (Master's Thesis)  
 **学校 (Institution)**: 里约热内卢联邦大学 (Universidade Federal do Rio de Janeiro, UFRJ)  
-**院系 (Department)**: 计算机科学系 (Department of Computer Science)  
+**院系 (Department)**: 人工智能MBA (MBA in Artificial Intelligence)  
 **指导老师 (Advisor)**: Professor Vitor Batista  
 **日期 (Date)**: 2026年2月
 
@@ -159,9 +159,9 @@ The contribution of this research lies in providing a multi-dimensional interpre
 
 ## 致谢 (Acknowledgments)
 
-感谢我的导师 Professor Vitor Batista 在研究过程中的悉心指导和支持。感谢里约热内卢联邦大学计算机科学系提供的学术资源和研究环境。感谢家人和朋友在攻读硕士学位期间的理解和鼓励。
+感谢我的导师 Professor Vitor Batista 在研究过程中的悉心指导和支持。感谢里约热内卢联邦大学人工智能MBA项目提供的学术资源和研究环境。感谢家人和朋友在攻读硕士学位期间的理解和鼓励。
 
-Special thanks to my advisor Professor Vitor Batista for his guidance and support throughout this research. Thanks to the Department of Computer Science at UFRJ for providing academic resources and research environment. Thanks to my family and friends for their understanding and encouragement during my master's studies.
+Special thanks to my advisor Professor Vitor Batista for his guidance and support throughout this research. Thanks to the MBA in Artificial Intelligence program at UFRJ for providing academic resources and research environment. Thanks to my family and friends for their understanding and encouragement during my master's studies.
 
 ---
 

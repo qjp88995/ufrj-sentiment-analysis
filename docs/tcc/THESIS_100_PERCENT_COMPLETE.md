@@ -482,7 +482,7 @@ Atenciosamente,
 
 **感谢**：
 - 导师Professor Vitor Batista的悉心指导
-- UFRJ计算机科学系的学术资源
+- UFRJ人工智能MBA项目的学术资源
 - AI Assistant在论文撰写过程中的高效协作
 - 开源社区（PyTorch、Hugging Face、Scikit-learn）
 
