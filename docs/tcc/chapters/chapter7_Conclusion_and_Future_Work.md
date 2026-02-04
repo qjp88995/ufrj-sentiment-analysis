@@ -1,8 +1,9 @@
 # 第7章 结论与展望 (Conclusion and Future Work)
 
-> **本章状态**: ✅ 完成  
-> **字数**: 约2,800字  
-> **核心内容**: 研究总结、主要贡献、局限性讨论、未来研究方向
+> **本章概要**：本章总结全文研究工作，凝练核心发现和主要贡献。系统回答
+> 第1章提出的四个研究问题，讨论研究的理论意义和实践价值。同时诚恳指出
+> 研究的局限性(数据集单一、模型规模、语言限制等)，并展望未来研究方向，
+> 包括多语言迁移、因果性验证、轻量化部署等有价值的研究课题。
 
 ---
 
@@ -353,7 +354,3 @@
 [Jain & Wallace, 2019] Sarthak Jain and Byron C Wallace. Attention is not explanation. In NAACL-HLT, pages 3543–3556, 2019.
 
 [Rudin, 2019] Cynthia Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence, 1(5):206–215, 2019.
-
----
-
-**全文完**

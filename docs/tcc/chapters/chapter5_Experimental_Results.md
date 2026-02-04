@@ -1,9 +1,9 @@
 # 第5章 实验结果 (Experimental Results)
 
-> **本章状态**: ✅ 完成  
-> **字数**: 约5500字  
-> **图表数量**: 8张图 + 3张表  
-> **核心内容**: 三种模型的性能评估与对比分析
+> **本章概要**：本章系统展示和分析三种模型(SVM/BiLSTM/BERT)在IMDB情感
+> 分类任务上的实验结果。通过准确率、F1分数、ROC-AUC等多维度评估指标，
+> 全面对比传统机器学习、深度学习和预训练模型的性能差异。特别分析了BiLSTM
+> 未能超越SVM的反常现象，并通过统计显著性检验验证模型间的性能差异。
 
 ---
 
@@ -1119,42 +1119,26 @@ BERT的93.04%准确率已接近IMDB数据集的人类水平标注一致性(约94
 
 ---
 
-**本章完成。字数统计：约5,500字。**
-
-**下一章预告**：第6章将采用注意力可视化、LIME和SHAP三种互补方法,对BERT模型进行深入的可解释性分析,这是本TCC论文的核心研究贡献章节。
-
----
-
 ## 本章参考文献
 
-(主要参考文献已在正文中以[作者, 年份]格式引用,完整列表详见bibliography)
+[Cortes & Vapnik, 1995] Corinna Cortes and Vladimir Vapnik. Support-Vector Networks. Machine Learning, 20(3):273–297, 1995.
 
-**数据集与基准**：
-- Maas et al. (2011) - IMDB数据集
-- Wang & Manning (2012) - 文本分类基准
+[Devlin et al., 2019] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. In NAACL-HLT, volume 1, pages 4171–4186, 2019.
 
-**核心方法**：
-- Cortes & Vapnik (1995) - 支持向量机
-- Hochreiter & Schmidhuber (1997) - LSTM
-- Devlin et al. (2019) - BERT
-- Vaswani et al. (2017) - Transformer
+[Hochreiter & Schmidhuber, 1997] Sepp Hochreiter and Jürgen Schmidhuber. Long Short-Term Memory. Neural Computation, 9(8):1735–1780, 1997.
 
-**相关研究**：
-- Pang & Lee (2008) - 情感分析综述
-- Kim (2014) - CNN文本分类
-- Tang et al. (2015) - LSTM情感分析
-- Zhang et al. (2015) - 深度学习文本分类
-- Sun et al. (2019) - BERT情感分析
+[Kim, 2014] Yoon Kim. Convolutional Neural Networks for Sentence Classification. In EMNLP, pages 1746–1751, 2014.
 
-**统计方法**：
-- McNemar (1947) - McNemar's检验
+[Maas et al., 2011] Andrew L Maas, Raymond E Daly, Peter T Pham, Dan Huang, Andrew Y Ng, and Christopher Potts. Learning Word Vectors for Sentiment Analysis. In ACL-HLT, pages 142–150, 2011.
 
----
+[McNemar, 1947] Quinn McNemar. Note on the Sampling Error of the Difference between Correlated Proportions or Percentages. Psychometrika, 12(2):153–157, 1947.
 
-**章节状态**: ✅ **完成**  
-**撰写日期**: 2026-02-02  
-**作者**: 秦嘉鹏  
-**指导教师**: [待填写]  
-**机构**: 里约热内卢联邦大学(UFRJ)
+[Pang & Lee, 2008] Bo Pang and Lillian Lee. Opinion Mining and Sentiment Analysis. Foundations and Trends in Information Retrieval, 2(1–2):1–135, 2008.
 
----
+[Sun et al., 2019] Chi Sun, Xipeng Qiu, Yige Xu, and Xuanjing Huang. How to Fine-Tune BERT for Text Classification? arXiv preprint arXiv:1905.05583, 2019.
+
+[Tang et al., 2015] Duyu Tang, Bing Qin, Xiaocheng Feng, and Ting Liu. Effective LSTMs for Target-Dependent Sentiment Classification. In COLING, pages 3298–3307, 2015.
+
+[Wang & Manning, 2012] Sida Wang and Christopher D Manning. Baselines and Bigrams: Simple, Good Sentiment and Topic Classification. In ACL, pages 90–94, 2012.
+
+[Zhang et al., 2015] Xiang Zhang, Junbo Zhao, and Yann LeCun. Character-level Convolutional Networks for Text Classification. In NeurIPS, volume 28, pages 649–657, 2015.

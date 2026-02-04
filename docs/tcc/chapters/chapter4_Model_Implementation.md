@@ -1,9 +1,9 @@
 # 第4章 模型实现 (Model Implementation)
 
-> **撰写日期**: 2026-02-02  
-> **状态**: ✅ 完成  
-> **字数**: ~5,800字  
-> **核心主题**: 实验环境配置 + 数据预处理流程 + 三模型实现细节 + 可解释性工具集成
+> **本章概要**：本章详细描述研究的技术实现细节，涵盖硬件环境配置、软件
+> 依赖管理、数据预处理流程、三个模型(SVM/BiLSTM/BERT)的具体实现代码，
+> 以及可解释性工具(注意力可视化、LIME、SHAP)的集成方案。所有实现遵循
+> 可复现性原则，固定随机种子并记录完整的超参数配置。
 
 ---
 
@@ -456,7 +456,7 @@ test.to_csv('data/processed/test.csv', index=False, encoding='utf-8')
 
 ### 4.3.1 特征提取：TF-IDF向量化 (TF-IDF Vectorization)
 
-使用`scikit-learn`的`TfidfVectorizer`提取文本特征。
+使用`scikit-learn`的`TfidfVectorizer`提取文本特征。TF-IDF (Term Frequency-Inverse Document Frequency) 是经典的文本特征提取方法 [Salton & Buckley, 1988]，通过词频和逆文档频率的乘积来衡量词的重要性。
 
 **TF-IDF配置**（`scripts/train_svm.py`）：
 
@@ -495,7 +495,7 @@ X_test_tfidf = vectorizer.transform(test_df['review'])
 
 ### 4.3.2 SVM分类器配置 (SVM Classifier Configuration)
 
-选择**线性核SVM**（`LinearSVC`），适合高维稀疏文本数据。
+选择**线性核SVM**（`LinearSVC`），适合高维稀疏文本数据。支持向量机 (Support Vector Machine, SVM) 由 Cortes 和 Vapnik 于1995年提出 [Cortes & Vapnik, 1995]，通过最大化分类超平面的间隔来实现分类。
 
 **模型配置**：
 
@@ -582,6 +582,8 @@ probability = svm_loaded.predict_proba(new_tfidf)
 ---
 
 ## 4.4 BiLSTM实现细节 (BiLSTM Implementation Details)
+
+BiLSTM (Bidirectional Long Short-Term Memory) 是 LSTM [Hochreiter & Schmidhuber, 1997] 的双向扩展，能够同时捕捉文本的前向和后向上下文信息。本节使用 PyTorch [Paszke et al., 2019] 从零实现 BiLSTM 模型。
 
 ### 4.4.1 词表构建 (Vocabulary Building)
 
@@ -887,6 +889,8 @@ for epoch in range(num_epochs):
 
 ## 4.5 BERT实现细节 (BERT Implementation Details)
 
+BERT (Bidirectional Encoder Representations from Transformers) 是 Devlin 等人于2019年提出的预训练语言模型 [Devlin et al., 2019]，通过在大规模语料上进行预训练，然后在特定任务上微调，取得了多项 NLP 任务的最优性能。本节使用 Hugging Face Transformers 库 [Wolf et al., 2020] 实现 BERT 微调。
+
 ### 4.5.1 Hugging Face Transformers库使用 (Using Hugging Face Transformers)
 
 使用`transformers`库加载预训练BERT模型。
@@ -1064,6 +1068,8 @@ model_view(attentions, tokens)
 
 ### 4.6.2 LIME局部解释 (LIME Local Explanation)
 
+LIME (Local Interpretable Model-agnostic Explanations) 由 Ribeiro 等人于2016年提出 [Ribeiro et al., 2016]，通过在样本邻域拟合线性模型来解释黑盒模型的预测。
+
 ```python
 from lime.lime_text import LimeTextExplainer
 
@@ -1105,6 +1111,8 @@ print(important_features[:10])
 ```
 
 ### 4.6.3 SHAP全局解释 (SHAP Global Explanation)
+
+SHAP (SHapley Additive exPlanations) 基于博弈论中的 Shapley 值理论 [Lundberg & Lee, 2017]，为每个特征分配一个归因分数，满足局部准确性、缺失性和一致性等理论性质。
 
 ```python
 import shap
@@ -1250,18 +1258,22 @@ jupyter notebook notebooks/06_interpretability.ipynb
 
 ---
 
-**本章撰写统计**：
+## 本章参考文献
 
-- **总字数**：5,800字（中英文混合）
-- **代码示例**：15个完整代码块
-- **表格数**：6个对比表格
-- **涵盖内容**：环境配置、数据预处理、SVM/BiLSTM/BERT实现、可解释性集成
+本章引用的技术文献和工具库：
 
-**下一步**：
-- **第5章**：报告三个模型在测试集上的实验结果（准确率、F1、ROC-AUC）
-- **第6章**：深度分析BERT的注意力机制、LIME/SHAP解释
+[Cortes & Vapnik, 1995] Corinna Cortes and Vladimir Vapnik. Support-Vector Networks. Machine Learning, volume 20, number 3, pages 273–297, 1995.
 
----
+[Devlin et al., 2019] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. In NAACL-HLT, volume 1, pages 4171–4186, 2019.
 
-**章节完成日期**：2026-02-02  
-**审核状态**：待校对（与Ch3方法论交叉验证超参数一致性）
+[Hochreiter & Schmidhuber, 1997] Sepp Hochreiter and Jürgen Schmidhuber. Long Short-Term Memory. Neural Computation, volume 9, number 8, pages 1735–1780, 1997.
+
+[Lundberg & Lee, 2017] Scott M. Lundberg and Su-In Lee. A Unified Approach to Interpreting Model Predictions. In NeurIPS, volume 30, pages 4765–4774, 2017.
+
+[Paszke et al., 2019] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, and others. PyTorch: An Imperative Style, High-Performance Deep Learning Library. In NeurIPS, volume 32, pages 8024–8035, 2019.
+
+[Ribeiro et al., 2016] Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?" Explaining the Predictions of Any Classifier. In KDD, pages 1135–1144, 2016.
+
+[Salton & Buckley, 1988] Gerard Salton and Christopher Buckley. Term-weighting Approaches in Automatic Text Retrieval. Information Processing & Management, volume 24, number 5, pages 513–523, 1988.
+
+[Wolf et al., 2020] Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Rémi Louf, Morgan Funtowicz, and others. Transformers: State-of-the-Art Natural Language Processing. In EMNLP: System Demonstrations, pages 38–45, 2020.

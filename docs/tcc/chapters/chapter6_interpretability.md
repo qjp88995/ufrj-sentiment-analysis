@@ -1,9 +1,10 @@
 # 第6章 模型可解释性分析 (Model Interpretability Analysis)
 
-> **本章状态**: ✅ 完成  
-> **字数**: 约7500字  
-> **图表数量**: 10张图 + 2张表  
-> **核心贡献**: TCC论文的主要研究成果
+> **本章概要**：本章采用多维度可解释性分析框架，结合三种互补方法——注意力
+> 机制可视化、LIME局部解释和SHAP全局分析——深度剖析BERT模型的内部决策
+> 机制。通过144个注意力头的系统分析、词汇级特征重要性解释和跨样本的全局
+> 模式归纳，揭示模型如何理解和处理情感信息，并通过多方法交叉验证增强
+> 解释的可信度。
 
 ---
 
@@ -862,38 +863,28 @@ def get_word_importance_simple(text, model, tokenizer, device):
 
 ---
 
-**本章完成。字数统计：约7500字。**
-
-**下一章预告**：第7章将总结全文研究，凝练核心贡献，讨论研究局限，并展望未来工作方向。
-
----
-
 ## 本章参考文献
 
-（主要参考文献已在正文中以[作者, 年份]格式引用，完整列表详见 [references.bib](../references.bib)）
+[Arrieta et al., 2020] Alejandro Barredo Arrieta et al. Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI. Information Fusion, 58:82–115, 2020.
 
-**核心方法论文**：
-- Devlin et al. (2019) - BERT模型
-- Ribeiro et al. (2016) - LIME方法
-- Lundberg & Lee (2017) - SHAP方法
-- Vaswani et al. (2017) - Transformer架构
-- Clark et al. (2019) - BERT注意力分析
+[Clark et al., 2019] Kevin Clark, Urvashi Khandelwal, Omer Levy, and Christopher D Manning. What Does BERT Look At? An Analysis of BERT's Attention. arXiv preprint arXiv:1906.04341, 2019.
 
-**可解释性理论**：
-- Molnar (2020) - 可解释机器学习
-- Arrieta et al. (2020) - 可解释AI综述
-- Doshi-Velez & Kim (2017) - 可解释性科学基础
+[Jain & Wallace, 2019] Sarthak Jain and Byron C Wallace. Attention is not Explanation. In NAACL-HLT, pages 3543–3556, 2019.
 
-**相关研究**：
-- Rogers et al. (2020) - BERTology综述
-- Wiegreffe & Pinter (2019) - 注意力解释争议
-- Jain & Wallace (2019) - 注意力不等于解释
+[Joshi et al., 2017] Aditya Joshi, Pushpak Bhattacharyya, and Mark J Carman. Automatic Sarcasm Detection: A Survey. ACM Computing Surveys (CSUR), 50(5):1–22, 2017.
 
----
+[Lundberg & Lee, 2017] Scott M Lundberg and Su-In Lee. A Unified Approach to Interpreting Model Predictions. In NeurIPS, volume 30, pages 4765–4774, 2017.
 
-**章节状态**: ✅ **完成**  
-**撰写日期**: 2026-02-02  
-**作者**: 秦嘉鹏  
-**审阅**: 待审阅
+[Lundberg et al., 2018] Scott M Lundberg, Gabriel G Erion, and Su-In Lee. Consistent Individualized Feature Attribution for Tree Ensembles. arXiv preprint arXiv:1802.03888, 2018.
 
----
+[Molnar, 2020] Christoph Molnar. Interpretable Machine Learning: A Guide for Making Black Box Models Explainable. 2020. https://christophm.github.io/interpretable-ml-book/
+
+[Ribeiro et al., 2016] Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin. "Why Should I Trust You?" Explaining the Predictions of Any Classifier. In KDD, pages 1135–1144, 2016.
+
+[Rogers et al., 2020] Anna Rogers, Olga Kovaleva, and Anna Rumshisky. A Primer on BERTology: What We Know About How BERT Works. Transactions of the Association for Computational Linguistics, 8:842–866, 2020.
+
+[Shapley, 1953] Lloyd S Shapley. A Value for N-person Games. Contributions to the Theory of Games, 2(28):307–317, 1953.
+
+[Vaswani et al., 2017] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is All You Need. In NeurIPS, pages 5998–6008, 2017.
+
+[Wiegreffe & Pinter, 2019] Sarah Wiegreffe and Yuval Pinter. Attention is Not Not Explanation. arXiv preprint arXiv:1908.04626, 2019.

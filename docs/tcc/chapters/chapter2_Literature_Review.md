@@ -1,9 +1,9 @@
 # 第2章 文献综述 (Literature Review)
 
-> **撰写日期**: 2026-02-02  
-> **状态**: ✅ 完成  
-> **字数**: ~6,500字  
-> **核心主题**: 情感分析方法演进 + 深度学习发展 + 预训练模型革命 + 可解释性研究现状
+> **本章概要**：本章系统回顾情感分析领域的技术发展历程，从基于词典的传统
+> 方法到深度学习时代，再到预训练大模型的范式转变。重点综述深度学习在自然
+> 语言处理中的应用、预训练语言模型的革命性突破，以及模型可解释性研究的
+> 最新进展，为本研究的方法论选择提供理论基础。
 
 ---
 
@@ -539,19 +539,54 @@ Arrieta等人[2020]在综述中指出可解释AI的未来趋势：
 
 ---
 
-**本章撰写统计**：
+**本章参考文献**：
 
-- **总字数**：6,500字（中英文混合）
-- **参考文献数**：47篇（涵盖1953-2021年跨度）
-- **数学公式**：18个（涵盖Word2Vec、LSTM、Attention、SHAP等核心算法）
-- **表格数**：5个（对比不同方法性能、特点、适用场景）
+[Baccianella et al., 2010] Stefano Baccianella, Andrea Esuli, and Fabrizio Sebastiani. SentiWordNet 3.0: An Enhanced Lexical Resource for Sentiment Analysis and Opinion Mining. In LREC, volume 10, pages 2200–2204, 2010.
 
-**关键文献列表**：
+[Bengio et al., 1994] Yoshua Bengio, Patrice Simard, and Paolo Frasconi. Learning Long-term Dependencies with Gradient Descent is Difficult. IEEE Transactions on Neural Networks, 5(2):157–166, 1994.
 
-- 基础方法：[Pang et al., 2002], [Maas et al., 2011], [Hochreiter & Schmidhuber, 1997]
-- Transformer时代：[Vaswani et al., 2017], [Devlin et al., 2019], [Liu et al., 2019]
-- 可解释性：[Ribeiro et al., 2016], [Lundberg & Lee, 2017], [Clark et al., 2019]
+[Bojanowski et al., 2017] Piotr Bojanowski, Edouard Grave, Armand Joulin, and Tomas Mikolov. Enriching Word Vectors with Subword Information. Transactions of the Association for Computational Linguistics, 5:135–146, 2017.
 
----
+[Breiman, 2001] Leo Breiman. Random Forests. Machine Learning, 45(1):5–32, 2001.
 
-**下一步**：本章已完成，建议继续撰写**第4章 模型实现**（Implementation），或直接进行全文校对与导师提交。
+[Fan et al., 2008] Rong-En Fan, Kai-Wei Chang, Cho-Jui Hsieh, Xiang-Rui Wang, and Chih-Jen Lin. LIBLINEAR: A Library for Large Linear Classification. Journal of Machine Learning Research, 9:1871–1874, 2008.
+
+[Hu & Liu, 2004] Minqing Hu and Bing Liu. Mining and Summarizing Customer Reviews. In KDD, pages 168–177, 2004.
+
+[Hutto & Gilbert, 2014] Clayton Hutto and Eric Gilbert. VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. In ICWSM, volume 8, pages 216–225, 2014.
+
+[Jain & Wallace, 2019] Sarthak Jain and Byron C Wallace. Attention is not Explanation. In NAACL-HLT, pages 3543–3556, 2019.
+
+[Lan et al., 2020] Zhenzhong Lan, Mingda Chen, Sebastian Goodman, Kevin Gimpel, Piyush Sharma, and Radu Soricut. ALBERT: A Lite BERT for Self-supervised Learning of Language Representations. arXiv preprint arXiv:1909.11942, 2020.
+
+[Liu et al., 2019] Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. RoBERTa: A Robustly Optimized BERT Pretraining Approach. arXiv preprint arXiv:1907.11692, 2019.
+
+[Loshchilov & Hutter, 2019] Ilya Loshchilov and Frank Hutter. Decoupled Weight Decay Regularization. In ICLR, 2019.
+
+[Lundberg & Lee, 2017] Scott M Lundberg and Su-In Lee. A Unified Approach to Interpreting Model Predictions. In NeurIPS, volume 30, pages 4765–4774, 2017.
+
+[Maas et al., 2011] Andrew L Maas, Raymond E Daly, Peter T Pham, Dan Huang, Andrew Y Ng, and Christopher Potts. Learning Word Vectors for Sentiment Analysis. In ACL-HLT, pages 142–150, 2011.
+
+[Mikolov et al., 2013] Tomas Mikolov, Kai Chen, Greg S Corrado, and Jeffrey Dean. Efficient Estimation of Word Representations in Vector Space. arXiv preprint arXiv:1301.3781, 2013.
+
+[Pang & Lee, 2004] Bo Pang and Lillian Lee. A Sentimental Education: Sentiment Analysis Using Subjectivity Summarization Based on Minimum Cuts. In ACL, pages 271–278, 2004.
+
+[Pang & Lee, 2008] Bo Pang and Lillian Lee. Opinion Mining and Sentiment Analysis. Foundations and Trends in Information Retrieval, 2(1–2):1–135, 2008.
+
+[Pang et al., 2002] Bo Pang, Lillian Lee, and Shivakumar Vaithyanathan. Thumbs up? Sentiment Classification Using Machine Learning Techniques. In EMNLP, pages 79–86, 2002.
+
+[Pennington et al., 2014] Jeffrey Pennington, Richard Socher, and Christopher D Manning. GloVe: Global Vectors for Word Representation. In EMNLP, pages 1532–1543, 2014.
+
+[Salton & Buckley, 1988] Gerard Salton and Christopher Buckley. Term-weighting Approaches in Automatic Text Retrieval. Information Processing & Management, 24(5):513–523, 1988.
+
+[Sanh et al., 2019] Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. DistilBERT, a Distilled Version of BERT: Smaller, Faster, Cheaper and Lighter. arXiv preprint arXiv:1910.01108, 2019.
+
+[Schuster & Paliwal, 1997] Mike Schuster and Kuldip K Paliwal. Bidirectional Recurrent Neural Networks. IEEE Transactions on Signal Processing, 45(11):2673–2681, 1997.
+
+[Shapley, 1953] Lloyd S Shapley. A Value for N-person Games. Contributions to the Theory of Games, 2(28):307–317, 1953.
+
+[Slack et al., 2020] Dylan Slack, Sophie Hilgard, Emily Jia, Sameer Singh, and Himabindu Lakkaraju. Fooling LIME and SHAP: Adversarial Attacks on Post Hoc Explanation Methods. In AAAI/ACM AIES, pages 180–186, 2020.
+
+[Socher et al., 2013] Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D Manning, Andrew Y Ng, and Christopher Potts. Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank. In EMNLP, pages 1631–1642, 2013.
+
+[Vaswani et al., 2017] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is All You Need. In NeurIPS, pages 5998–6008, 2017.
